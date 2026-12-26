@@ -1,42 +1,51 @@
+@font-face {
+  font-family: "iA Writer Quattro";
+  src: url("../assets/fonts/ia-writer-quattro-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "iA Writer Quattro";
+  src: url("../assets/fonts/ia-writer-quattro-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "iA Writer Mono";
+  src: url("../assets/fonts/ia-writer-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Wayne Research exact monochrome palette */
 :root {
-  /* Swiss Light Canvas — warm tinted neutrals (90% of the surface) */
-  --bg-canvas: #f8f8f5;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f1f1ec;
-  --bg-hover: #eaeae3;
-
-  /* Hairline structure */
-  --border-subtle: #e4e4dd;
-  --border-default: #d5d5cc;
-  --border-strong: #b8b8ae;
-
-  /* Ink hierarchy */
-  --ink-primary: #141413;
-  --ink-secondary: #52524d;
-  --ink-muted: #7a7a73;
-
-  /* Semantic engineering accents (10% rule — never decorative) */
-  --accent-flow: #1f2937; /* Delivered electrical power */
-  --accent-loss: #b45309; /* Thermal conversion loss (copper/amber) */
-  --accent-loss-soft: #fef3c7;
-  --accent-loss-border: #f5d08a;
-  --accent-gain: #0f766e; /* 800V HVDC efficiency delta / savings */
-  --accent-gain-soft: #e6f7f5;
-  --accent-gain-border: #99e0d8;
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-subtle: #f7f7f7;
+  --fg: #262626;
+  --fg-strong: #000000;
+  --fg-muted: #6b6b6b;
+  --rule: #e5e5e5;
+  --rule-strong: #262626;
 
   /* Typography */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  --font-mono: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+  --font-sans: "iA Writer Quattro", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "iA Writer Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Scale */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 0.9375rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.5rem;
-  --text-2xl: 2rem;
+  /* Type scale — crisp Wayne Research proportions adapted for interactive engineering data */
+  --text-2xs: 0.6875rem; /* 11px */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.8125rem; /* 13px */
+  --text-base: 0.875rem; /* 14px */
+  --text-lg: 1.0625rem; /* 17px */
+  --text-xl: 1.375rem; /* 22px */
 
-  /* Spacing rhythm (4px base) */
+  /* Spacing rhythm */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -45,12 +54,19 @@
   --space-8: 2rem;
   --space-12: 3rem;
 
-  /* Geometry — quiet, consistent radii */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-
-  /* Motion — critically damped, zero bounce */
+  /* Motion — quiet, zero bounce */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --duration-fast: 120ms;
-  --duration-base: 240ms;
+  --duration-base: 220ms;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg: #030303;
+  --bg-subtle: #0d0d0d;
+  --fg: #d4d4d4;
+  --fg-strong: #ffffff;
+  --fg-muted: #8a8a8a;
+  --rule: #262626;
+  --rule-strong: #ffffff;
 }

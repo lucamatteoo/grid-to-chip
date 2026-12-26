@@ -13,16 +13,30 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
+  background-color: var(--bg);
+  color: var(--fg);
   font-family: var(--font-sans);
-  font-size: var(--text-base);
-  line-height: 1.5;
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  font-weight: 400;
+  font-synthesis: none;
+  transition:
+    color var(--duration-base) var(--ease-out-quart),
+    background-color var(--duration-base) var(--ease-out-quart);
 }
 
 .tabular {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+strong,
+th {
+  font-weight: 400;
+  color: var(--fg-strong);
 }
 
 button,
@@ -33,7 +47,7 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-gain);
+  outline: 1px solid var(--fg-strong);
   outline-offset: 2px;
 }
 

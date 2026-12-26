@@ -55,7 +55,7 @@ export function ComparePanel({
 
   const handleCopySummary = async () => {
     const lines = [
-      `grid-to-chip Summary: ${baseline.architecture.shortName} -> ${target.architecture.shortName}`,
+      `WAYNE RESEARCH — grid-to-chip: ${baseline.architecture.shortName} -> ${target.architecture.shortName}`,
       `Mode: ${isFixedGrid ? 'Fixed Grid Feed (Power-Constrained)' : 'Fixed IT Compute Load'}`,
       `Grid-to-Chip Efficiency: ${formatPercent(baseline.endToEndEfficiency)} -> ${formatPercent(target.endToEndEfficiency)} (${formatSignedPoints(delta.efficiencyGainPoints)})`,
       isFixedGrid
@@ -63,7 +63,7 @@ export function ComparePanel({
         : `Annual OpEx Saved: ${formatCurrency(delta.annualOpExSaved, currencySymbol)} / yr (5-yr: ${formatCurrency(delta.fiveYearOpExSaved, currencySymbol)}) · ${formatPower(delta.facilityPowerSavedMW)} saved`,
       `Rack Busbar Current: ${formatAmps(baseline.rackCurrentAmps)} @ ${baseline.architecture.rackBusVoltageV}V -> ${formatAmps(target.rackCurrentAmps)} @ ${target.architecture.rackBusVoltageV}V`,
       `Copper Benchmark: ${formatKilograms(baseline.copperPerRackKg)}/rack -> ${formatKilograms(target.copperPerRackKg)}/rack`,
-      `Source: https://lucamatteoo.github.io/grid-to-chip/`,
+      `Simulator: https://lucamatteoo.github.io/grid-to-chip/ | Research: https://wayneresearch.com/`,
     ];
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
@@ -101,7 +101,7 @@ export function ComparePanel({
             </select>
           </label>
 
-          <ArrowRight size={14} strokeWidth={1.75} className="picker-arrow" aria-hidden="true" />
+          <ArrowRight size={13} strokeWidth={1.5} className="picker-arrow" aria-hidden="true" />
 
           <label className="picker-label">
             <span>Target</span>
@@ -115,19 +115,19 @@ export function ComparePanel({
           </label>
 
           <button type="button" className="copy-btn" onClick={handleCopySummary}>
-            {copied ? <Check size={13} strokeWidth={2} /> : <Copy size={13} strokeWidth={1.75} />}
+            {copied ? <Check size={12} strokeWidth={1.75} /> : <Copy size={12} strokeWidth={1.5} />}
             {copied ? 'Copied' : 'Copy summary'}
           </button>
         </div>
       </div>
 
-      {/* Headline Delta Strip */}
+      {/* Headline Delta Strip — inverted primary anchor */}
       <div className="delta-strip">
         {isFixedGrid ? (
           <>
-            <div className="delta-cell">
+            <div className="delta-cell delta-cell-primary">
               <span className="kpi-label">Unlocked GPU compute</span>
-              <span className="tabular delta-value delta-gain">
+              <span className="tabular delta-value">
                 {formatSignedPower(delta.unlockedComputeMW)}
               </span>
               <span className="kpi-detail">
@@ -139,7 +139,7 @@ export function ComparePanel({
 
             <div className="delta-cell">
               <span className="kpi-label">Conversion loss reduction</span>
-              <span className="tabular delta-value delta-gain">
+              <span className="tabular delta-value">
                 {sameArch ? '0.0%' : `−${formatPercent(delta.lossReductionRatio)}`}
               </span>
               <span className="kpi-detail">
@@ -171,9 +171,9 @@ export function ComparePanel({
           </>
         ) : (
           <>
-            <div className="delta-cell">
+            <div className="delta-cell delta-cell-primary">
               <span className="kpi-label">Annual OpEx saved</span>
-              <span className="tabular delta-value delta-gain">
+              <span className="tabular delta-value">
                 {formatCurrency(delta.annualOpExSaved, currencySymbol)}
               </span>
               <span className="kpi-detail">
@@ -186,9 +186,7 @@ export function ComparePanel({
 
             <div className="delta-cell">
               <span className="kpi-label">Facility power saved</span>
-              <span className="tabular delta-value delta-gain">
-                {formatPower(delta.facilityPowerSavedMW)}
-              </span>
+              <span className="tabular delta-value">{formatPower(delta.facilityPowerSavedMW)}</span>
               <span className="kpi-detail">
                 {formatPower(delta.conversionLossSavedMW)} chain +{' '}
                 {formatPower(delta.coolingCascadeSavedMW)} cooling cascade
@@ -239,7 +237,7 @@ export function ComparePanel({
             </div>
             <div className="bar-track">
               <div
-                className="bar-fill bar-fill-loss"
+                className="bar-fill bar-fill-baseline"
                 style={{ width: `${(baseLossShare / maxLossShare) * 100}%` }}
               />
             </div>
@@ -254,7 +252,7 @@ export function ComparePanel({
             </div>
             <div className="bar-track">
               <div
-                className="bar-fill bar-fill-gain"
+                className="bar-fill bar-fill-target"
                 style={{ width: `${(targetLossShare / maxLossShare) * 100}%` }}
               />
             </div>
@@ -334,10 +332,30 @@ export function ComparePanel({
         </div>
       </div>
 
-      {/* Progressive Disclosure: Cited Public Standards & Papers */}
+      {/* Progressive Disclosure: Wayne Research Companion Papers & Public Standards */}
       <details className="references-disclosure">
-        <summary>Public Engineering Sources &amp; Standards ({uniqueReferences.length})</summary>
+        <summary>[ Sources &amp; Wayne Research Papers ({uniqueReferences.length + 2}) ]</summary>
         <ul className="references-list">
+          <li>
+            Wayne Research:{' '}
+            <a
+              href="https://wayneresearch.com/research/solid-state-transformers-800-vdc"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Are Solid-State Transformers Ready for 800 VDC Data Centers?
+            </a>
+          </li>
+          <li>
+            Wayne Research:{' '}
+            <a
+              href="https://wayneresearch.com/research/anatomy-of-ai-power"
+              target="_blank"
+              rel="noreferrer"
+            >
+              The Anatomy of AI Power
+            </a>
+          </li>
           {uniqueReferences.map((ref) => (
             <li key={ref}>{ref}</li>
           ))}

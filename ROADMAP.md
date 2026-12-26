@@ -7,7 +7,8 @@
 An open-source, interactive **AI Data Center Grid-to-Chip Power-Chain Visualizer** comparing **Legacy AC (54V, Silicon)** against **Modern 800V HVDC (SiC / GaN)** — translating electrical conversion physics into clear management KPIs (OpEx, CO₂, copper mass, and unlocked GPU compute MW under fixed grid limits).
 
 - **UI Language:** English
-- **Visual Direction:** Quiet, Swiss-Engineering Light Theme (`minimal.gallery` / Dieter Rams / Apple fluid precision)
+- **Visual Direction:** Pure Monochrome **Wayne Research** Design System (`iA Writer Quattro` & `iA Writer Mono`, `#FFFFFF` / `#030303` Light & Dark mode, `[ BRACKETED ]` controls, `0px` corners — aligned with [wayneresearch.com](https://wayneresearch.com/))
+- **Companion Research:** [_Are Solid-State Transformers Ready for 800 VDC Data Centers?_](https://wayneresearch.com/research/solid-state-transformers-800-vdc) & [_The Anatomy of AI Power_](https://wayneresearch.com/research/anatomy-of-ai-power)
 - **Data Policy:** Publicly available engineering literature & industry benchmarks only (NVIDIA, OCP, Infineon public publications, Schneider Electric Energy Logic, SemiAnalysis).
 
 ---

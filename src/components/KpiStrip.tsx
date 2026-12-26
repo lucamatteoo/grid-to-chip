@@ -20,11 +20,9 @@ export function KpiStrip({ result, currencySymbol }: KpiStripProps) {
     <section className="kpi-strip" aria-label="Key electrical and economic metrics">
       <div className="kpi-cell">
         <span className="kpi-label">Grid-to-Chip efficiency</span>
-        <span className="tabular kpi-value kpi-value-gain">
-          {formatPercent(result.endToEndEfficiency)}
-        </span>
+        <span className="tabular kpi-value">{formatPercent(result.endToEndEfficiency)}</span>
         <span className="kpi-detail">
-          <span className="tabular">{formatPercent(lossPercent)}</span> lost across{' '}
+          <span className="tabular kpi-emphasis">{formatPercent(lossPercent)}</span> lost across{' '}
           {result.stages.length} stages
         </span>
       </div>
@@ -34,7 +32,7 @@ export function KpiStrip({ result, currencySymbol }: KpiStripProps) {
         <span className="tabular kpi-value">{formatPower(result.totalFacilityMW)}</span>
         <span className="kpi-detail">
           Incl.{' '}
-          <span className="tabular kpi-loss-text">
+          <span className="tabular kpi-emphasis">
             {formatPower(result.coolingCascadePenaltyMW)}
           </span>{' '}
           cooling cascade

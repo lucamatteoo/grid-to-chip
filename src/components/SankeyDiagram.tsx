@@ -110,14 +110,24 @@ export function SankeyDiagram({
           aria-label={`Grid-to-Chip energy flow for ${result.architecture.name}: ${formatPower(gridPowerInMW)} entering power chain, ${formatPower(deliveredComputeMW)} delivered to GPU silicon, ${formatPower(totalConversionLossMW)} lost as conversion heat.`}
         >
           <defs>
-            <linearGradient id="flow-fill" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#1f2937" stopOpacity="0.13" />
-              <stop offset="100%" stopColor="#0f766e" stopOpacity="0.17" />
-            </linearGradient>
-            <linearGradient id="loss-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#b45309" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#b45309" stopOpacity="0.1" />
-            </linearGradient>
+            {/* Pure monochrome architectural diagonal hatch for thermal heat losses */}
+            <pattern
+              id="loss-hatch"
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)"
+            >
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="6"
+                stroke="var(--fg-strong)"
+                strokeWidth="1.4"
+                strokeOpacity="0.48"
+              />
+            </pattern>
           </defs>
 
           {/* Subtle top reference rail */}
@@ -126,7 +136,7 @@ export function SankeyDiagram({
             y1={SANKEY_FLOW_TOP}
             x2={SANKEY_GPU_X + SANKEY_NODE_WIDTH}
             y2={SANKEY_FLOW_TOP}
-            stroke="#e4e4dd"
+            stroke="var(--rule)"
             strokeWidth="1"
             strokeDasharray="3 4"
           />
@@ -135,7 +145,6 @@ export function SankeyDiagram({
           {firstNode && (
             <g>
               <path
-                className="sankey-ribbon"
                 d={cubicBandPath(
                   SANKEY_GRID_X + SANKEY_NODE_WIDTH,
                   SANKEY_FLOW_TOP,
@@ -144,7 +153,8 @@ export function SankeyDiagram({
                   firstNode.yTop,
                   firstNode.yInBottom,
                 )}
-                fill="url(#flow-fill)"
+                fill="var(--fg-strong)"
+                fillOpacity="0.08"
               />
               <path
                 d={cubicEdgePath(
@@ -154,9 +164,9 @@ export function SankeyDiagram({
                   firstNode.yTop,
                 )}
                 fill="none"
-                stroke="#334155"
+                stroke="var(--fg-strong)"
                 strokeWidth="1"
-                strokeOpacity="0.35"
+                strokeOpacity="0.55"
               />
               <path
                 d={cubicEdgePath(
@@ -166,14 +176,14 @@ export function SankeyDiagram({
                   firstNode.yInBottom,
                 )}
                 fill="none"
-                stroke="#334155"
+                stroke="var(--fg-strong)"
                 strokeWidth="1"
-                strokeOpacity="0.28"
+                strokeOpacity="0.35"
               />
             </g>
           )}
 
-          {/* Inter-stage ribbons & downward copper thermal loss branches */}
+          {/* Inter-stage ribbons & hatched monochrome downward thermal loss branches */}
           {layout.nodes.map((node, index) => {
             const nextNode = layout.nodes[index + 1];
             const isSelected = selectedStageId === node.stageFlow.stage.id;
@@ -183,7 +193,6 @@ export function SankeyDiagram({
                 {nextNode && (
                   <>
                     <path
-                      className="sankey-ribbon"
                       d={cubicBandPath(
                         node.x + SANKEY_NODE_WIDTH,
                         node.yTop,
@@ -192,7 +201,8 @@ export function SankeyDiagram({
                         nextNode.yTop,
                         nextNode.yInBottom,
                       )}
-                      fill="url(#flow-fill)"
+                      fill="var(--fg-strong)"
+                      fillOpacity="0.08"
                     />
                     <path
                       d={cubicEdgePath(
@@ -202,9 +212,9 @@ export function SankeyDiagram({
                         nextNode.yTop,
                       )}
                       fill="none"
-                      stroke="#334155"
+                      stroke="var(--fg-strong)"
                       strokeWidth="1"
-                      strokeOpacity="0.35"
+                      strokeOpacity="0.55"
                     />
                     <path
                       d={cubicEdgePath(
@@ -214,9 +224,9 @@ export function SankeyDiagram({
                         nextNode.yInBottom,
                       )}
                       fill="none"
-                      stroke="#334155"
+                      stroke="var(--fg-strong)"
                       strokeWidth="1"
-                      strokeOpacity="0.28"
+                      strokeOpacity="0.35"
                     />
                   </>
                 )}
@@ -231,7 +241,10 @@ export function SankeyDiagram({
                     SANKEY_LOSS_DROP_Y,
                     node.visualLossWidth,
                   )}
-                  fill="url(#loss-fill)"
+                  fill="url(#loss-hatch)"
+                  stroke="var(--fg-muted)"
+                  strokeWidth={isSelected ? '1.1' : '0.7'}
+                  strokeOpacity={isSelected ? '0.9' : '0.55'}
                 />
 
                 <text
@@ -259,7 +272,6 @@ export function SankeyDiagram({
           {lastNode && (
             <g>
               <path
-                className="sankey-ribbon"
                 d={cubicBandPath(
                   lastNode.x + SANKEY_NODE_WIDTH,
                   lastNode.yTop,
@@ -268,7 +280,8 @@ export function SankeyDiagram({
                   SANKEY_FLOW_TOP,
                   SANKEY_FLOW_TOP + layout.gpuHeight,
                 )}
-                fill="url(#flow-fill)"
+                fill="var(--fg-strong)"
+                fillOpacity="0.11"
               />
               <path
                 d={cubicEdgePath(
@@ -278,9 +291,9 @@ export function SankeyDiagram({
                   SANKEY_FLOW_TOP,
                 )}
                 fill="none"
-                stroke="#0f766e"
+                stroke="var(--fg-strong)"
                 strokeWidth="1"
-                strokeOpacity="0.45"
+                strokeOpacity="0.7"
               />
               <path
                 d={cubicEdgePath(
@@ -290,9 +303,9 @@ export function SankeyDiagram({
                   SANKEY_FLOW_TOP + layout.gpuHeight,
                 )}
                 fill="none"
-                stroke="#0f766e"
+                stroke="var(--fg-strong)"
                 strokeWidth="1"
-                strokeOpacity="0.35"
+                strokeOpacity="0.5"
               />
             </g>
           )}
@@ -304,13 +317,12 @@ export function SankeyDiagram({
               y={SANKEY_FLOW_TOP}
               width={SANKEY_NODE_WIDTH}
               height={layout.gridHeight}
-              rx={3}
-              fill="#1f2937"
+              fill="var(--fg-strong)"
             />
             <text
               x={SANKEY_GRID_X}
               y={SANKEY_FLOW_TOP - 32}
-              className="svg-sans svg-endpoint-title"
+              className="svg-mono svg-endpoint-title"
             >
               Power Chain In
             </text>
@@ -356,21 +368,25 @@ export function SankeyDiagram({
                   fill="transparent"
                 />
 
+                {/* Continuing delivered slice: solid ink */}
                 <rect
+                  className="stage-bar-main"
                   x={node.x}
                   y={node.yTop}
                   width={SANKEY_NODE_WIDTH}
                   height={node.outH}
-                  rx={2}
-                  fill={isSelected ? '#0f766e' : '#334155'}
+                  fill="var(--fg-strong)"
                 />
+
+                {/* Lost slice cap: crisp hollow outlined + hatched */}
                 <rect
                   x={node.x}
                   y={node.yOutBottom}
                   width={SANKEY_NODE_WIDTH}
-                  height={Math.max(node.inH - node.outH, 2)}
-                  rx={1}
-                  fill="#b45309"
+                  height={Math.max(node.inH - node.outH, 3)}
+                  fill="url(#loss-hatch)"
+                  stroke="var(--fg-strong)"
+                  strokeWidth="1"
                 />
 
                 {isSelected && (
@@ -379,10 +395,10 @@ export function SankeyDiagram({
                     y={node.yTop - 4}
                     width={SANKEY_NODE_WIDTH + 8}
                     height={node.inH + 8}
-                    rx={5}
                     fill="none"
-                    stroke="#0f766e"
-                    strokeWidth="1.5"
+                    stroke="var(--fg-strong)"
+                    strokeWidth="1.25"
+                    strokeDasharray="3 2"
                   />
                 )}
 
@@ -390,10 +406,10 @@ export function SankeyDiagram({
                   x={node.centerX}
                   y={SANKEY_FLOW_TOP - 46}
                   textAnchor="middle"
-                  className={`svg-sans svg-stage-name ${isSelected ? 'is-active-label' : ''}`}
+                  className="svg-mono svg-stage-name"
                 >
-                  {stage.shortName}
-                  {isCustomized ? ' •' : ''}
+                  {isSelected ? `[ ${stage.shortName} ]` : stage.shortName}
+                  {isCustomized ? ' *' : ''}
                 </text>
                 <text
                   x={node.centerX}
@@ -422,14 +438,13 @@ export function SankeyDiagram({
               y={SANKEY_FLOW_TOP}
               width={SANKEY_NODE_WIDTH}
               height={layout.gpuHeight}
-              rx={3}
-              fill="#0f766e"
+              fill="var(--fg-strong)"
             />
             <text
               x={SANKEY_GPU_X + SANKEY_NODE_WIDTH}
               y={SANKEY_FLOW_TOP - 32}
               textAnchor="end"
-              className="svg-sans svg-endpoint-title"
+              className="svg-mono svg-endpoint-title"
             >
               GPU Silicon
             </text>
@@ -437,7 +452,7 @@ export function SankeyDiagram({
               x={SANKEY_GPU_X + SANKEY_NODE_WIDTH}
               y={SANKEY_FLOW_TOP - 13}
               textAnchor="end"
-              className="svg-mono svg-endpoint-value svg-endpoint-gpu"
+              className="svg-mono svg-endpoint-value"
             >
               {formatPower(deliveredComputeMW)}
             </text>
@@ -454,7 +469,7 @@ export function SankeyDiagram({
       </div>
 
       <p className="sankey-hint">
-        Click any stage bar above to inspect its semiconductor stack or tune its efficiency live.
+        [ SELECT ANY STAGE BAR TO INSPECT SEMICONDUCTOR TOPOLOGY &amp; TUNE EFFICIENCY LIVE ]
       </p>
     </div>
   );

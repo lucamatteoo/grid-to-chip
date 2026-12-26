@@ -43,8 +43,8 @@
   <line x1="0" y1="104" x2="1400" y2="104" stroke="#E2E2DC" stroke-width="1"/>
 
   <text x="40" y="46" class="sans title">grid-to-chip</text>
-  <rect x="200" y="27" width="152" height="24" rx="4" fill="#F1F1EC" stroke="#DCDBD4" stroke-width="1"/>
-  <text x="276" y="43" text-anchor="middle" class="mono badge-text" fill="#4A4A45">OPEN-SOURCE v1</text>
+  <rect x="200" y="27" width="176" height="24" rx="4" fill="#141413"/>
+  <text x="288" y="43" text-anchor="middle" class="mono badge-text" fill="#FFFFFF">WAYNE RESEARCH · v1</text>
 
   <text x="40" y="72" class="sans subtitle">AI Data Center Power-Chain Visualizer  ·  Legacy AC (54V) vs. 800V HVDC (SiC / GaN)  ·  Blueprint &amp; Live Progress</text>
 
@@ -103,21 +103,21 @@
   <g transform="translate(497, 150)">
     <rect x="0" y="0" width="406" height="248" rx="8" fill="#FFFFFF" stroke="#D8D8D0" stroke-width="1"/>
     <rect x="0" y="0" width="406" height="4" rx="2" fill="#141413"/>
-    <text x="20" y="34" class="sans card-title">Swiss Precision Interface</text>
+    <text x="20" y="34" class="sans card-title">Wayne Research Monochrome UI</text>
     <text x="386" y="34" text-anchor="end" class="mono card-meta">src/components/</text>
     <line x1="20" y1="48" x2="386" y2="48" stroke="#ECECE7" stroke-width="1"/>
 
-    <text x="20" y="72" class="sans card-body" font-weight="600">Hero: Interactive SVG Sankey Flow</text>
-    <text x="20" y="90" class="sans card-body">Graphite = delivered MW · Copper = thermal heat loss</text>
+    <text x="20" y="72" class="sans card-body" font-weight="600">Hero: Interactive Monochrome SVG Sankey</text>
+    <text x="20" y="90" class="sans card-body">Solid ink = delivered MW · Hatched = thermal loss</text>
 
-    <text x="20" y="118" class="sans card-body" font-weight="600">Two Planning Lenses (1-Click Toggle)</text>
+    <text x="20" y="118" class="sans card-body" font-weight="600">Two Planning Lenses + [ DARK ] Mode</text>
     <text x="20" y="136" class="sans card-body">Fixed IT Load (OpEx)  ↔  Fixed Grid Feed (+MW GPUs)</text>
 
-    <text x="20" y="164" class="sans card-body" font-weight="600">Quiet, Tactile Craft (Design Skills)</text>
-    <text x="20" y="182" class="sans card-body">1:1 sliders · tabular-nums · bounce: 0 · progressive UI</text>
+    <text x="20" y="164" class="sans card-body" font-weight="600">iA Writer Type &amp; [ Bracket ] Controls</text>
+    <text x="20" y="182" class="sans card-body">0px corners · 1:1 sliders · tabular-nums · essays linked</text>
 
     <rect x="20" y="202" width="366" height="30" rx="5" fill="#F3F3EE" stroke="#DFDFD8" stroke-width="1"/>
-    <text x="203" y="221" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#3B3B37">No AI-slop cards · No neon glow · English UI</text>
+    <text x="203" y="221" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#3B3B37">Aligned with wayneresearch.com (Light &amp; Dark)</text>
   </g>
 
   <!-- Arrow 2 -> 3 -->

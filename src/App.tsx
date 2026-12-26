@@ -38,7 +38,15 @@ const INITIAL_PARAMS: SimulationParams = {
 
 type OverridesByArch = Record<string, Record<string, number>>;
 
+function readInitialDarkMode(): boolean {
+  if (typeof document === 'undefined') {
+    return false;
+  }
+  return document.documentElement.classList.contains('dark');
+}
+
 export function App() {
+  const [isDark, setIsDark] = useState<boolean>(readInitialDarkMode);
   const [activeArchId, setActiveArchId] = useState<string>('hvdc-800v-wbg');
   const [baselineArchId, setBaselineArchId] = useState<string>('legacy-ac-54v');
   const [activeScaleId, setActiveScaleId] = useState<string | null>(DEFAULT_SCALE.id);
@@ -79,6 +87,17 @@ export function App() {
     params.electricityPricePerKWh !== activeRegion.electricityPricePerKWh ||
     params.mode !== 'fixed-it-load' ||
     totalCustomStages > 0;
+
+  const handleToggleTheme = () => {
+    const nextDark = !isDark;
+    setIsDark(nextDark);
+    document.documentElement.classList.toggle('dark', nextDark);
+    try {
+      localStorage.setItem('wayne-theme', nextDark ? 'dark' : 'light');
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  };
 
   const handleSelectArch = (id: string) => {
     setActiveArchId(id);
@@ -145,79 +164,153 @@ export function App() {
   };
 
   return (
-    <div className="page">
-      <header className="site-header">
-        <div className="brand-block">
-          <h1 className="site-title">grid-to-chip</h1>
-          <p className="site-subtitle">
-            AI data center power-chain physics, thermal cascade, and TCO
-          </p>
-        </div>
-        <nav className="header-links" aria-label="Project links">
-          <a
-            className="header-link"
-            href="https://github.com/lucamatteoo/grid-to-chip"
-            target="_blank"
-            rel="noreferrer"
+    <>
+      <header className="wr-topbar">
+        <div className="wr-topbar-inner">
+          <div className="wr-nav-left">
+            <a
+              className="wr-brand"
+              href="https://wayneresearch.com/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              WAYNE RESEARCH
+            </a>
+            <nav className="wr-nav" aria-label="Main">
+              <span className="wr-nav-link is-current" aria-current="page">
+                [ GRID-TO-CHIP ]
+              </span>
+              <a
+                className="wr-nav-link"
+                href="https://wayneresearch.com/research"
+                target="_blank"
+                rel="noreferrer"
+              >
+                [ RESEARCH ↗ ]
+              </a>
+              <a
+                className="wr-nav-link"
+                href="https://github.com/lucamatteoo/grid-to-chip"
+                target="_blank"
+                rel="noreferrer"
+              >
+                [ GITHUB ↗ ]
+              </a>
+            </nav>
+          </div>
+
+          <button
+            type="button"
+            className="wr-theme-btn"
+            onClick={handleToggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            GitHub
-          </a>
-          <span className="tabular">v{CATALOG.version}</span>
-        </nav>
+            {isDark ? '[ LIGHT ]' : '[ DARK ]'}
+          </button>
+        </div>
       </header>
 
-      <main>
-        <ControlBar
-          architectures={CATALOG.architectures}
-          activeArchId={activeArchitecture.id}
-          onSelectArch={handleSelectArch}
-          scalePresets={CATALOG.scalePresets}
-          activeScaleId={activeScaleId}
-          onSelectScale={handleSelectScale}
-          regionPresets={CATALOG.regionPresets}
-          activeRegionId={activeRegion.id}
-          onSelectRegion={handleSelectRegion}
-          params={params}
-          currencySymbol={activeRegion.currencySymbol}
-          onChangeParams={handleChangeParams}
-          hasCustomOverrides={hasCustomOverrides}
-          onResetAll={handleResetAll}
-        />
+      <div className="page">
+        <div className="intro-header">
+          <div>
+            <h1 className="site-title">GRID-TO-CHIP</h1>
+            <p className="site-subtitle">
+              AI data center power-chain physics, cooling cascade, and TCO simulator
+            </p>
+          </div>
 
-        <SankeyDiagram
-          result={simulation}
-          selectedStageId={selectedStageId}
-          customizedStageIds={customizedStageIds}
-          onSelectStage={setSelectedStageId}
-        />
+          <div className="companion-links">
+            <span className="companion-label">Companion to:</span>
+            <a
+              className="companion-link"
+              href="https://wayneresearch.com/research/solid-state-transformers-800-vdc"
+              target="_blank"
+              rel="noreferrer"
+            >
+              800 VDC Solid-State Transformers ↗
+            </a>
+            <span>·</span>
+            <a
+              className="companion-link"
+              href="https://wayneresearch.com/research/anatomy-of-ai-power"
+              target="_blank"
+              rel="noreferrer"
+            >
+              The Anatomy of AI Power ↗
+            </a>
+          </div>
+        </div>
 
-        {selectedStage && (
-          <StageInspector
-            stageFlow={selectedStage}
-            isCustomized={customizedStageIds.has(selectedStage.stage.id)}
-            onChangeEfficiency={handleChangeStageEfficiency}
-            onResetStage={handleResetStage}
-            onClose={() => setSelectedStageId(null)}
+        <main>
+          <ControlBar
+            architectures={CATALOG.architectures}
+            activeArchId={activeArchitecture.id}
+            onSelectArch={handleSelectArch}
+            scalePresets={CATALOG.scalePresets}
+            activeScaleId={activeScaleId}
+            onSelectScale={handleSelectScale}
+            regionPresets={CATALOG.regionPresets}
+            activeRegionId={activeRegion.id}
+            onSelectRegion={handleSelectRegion}
+            params={params}
+            currencySymbol={activeRegion.currencySymbol}
+            onChangeParams={handleChangeParams}
+            hasCustomOverrides={hasCustomOverrides}
+            onResetAll={handleResetAll}
           />
-        )}
 
-        <KpiStrip result={simulation} currencySymbol={activeRegion.currencySymbol} />
+          <SankeyDiagram
+            result={simulation}
+            selectedStageId={selectedStageId}
+            customizedStageIds={customizedStageIds}
+            onSelectStage={setSelectedStageId}
+          />
 
-        <ComparePanel
-          architectures={CATALOG.architectures}
-          baselineArchId={baselineArchitecture.id}
-          targetArchId={activeArchitecture.id}
-          onSelectBaseline={setBaselineArchId}
-          onSelectTarget={handleSelectArch}
-          delta={comparisonDelta}
-          currencySymbol={activeRegion.currencySymbol}
-        />
-      </main>
+          {selectedStage && (
+            <StageInspector
+              stageFlow={selectedStage}
+              isCustomized={customizedStageIds.has(selectedStage.stage.id)}
+              onChangeEfficiency={handleChangeStageEfficiency}
+              onResetStage={handleResetStage}
+              onClose={() => setSelectedStageId(null)}
+            />
+          )}
 
-      <footer className="site-footer">
-        <p className="footer-disclaimer">{CATALOG.disclaimer}</p>
-        <span className="tabular">MIT License · Open-Source Reference Tool</span>
-      </footer>
-    </div>
+          <KpiStrip result={simulation} currencySymbol={activeRegion.currencySymbol} />
+
+          <ComparePanel
+            architectures={CATALOG.architectures}
+            baselineArchId={baselineArchitecture.id}
+            targetArchId={activeArchitecture.id}
+            onSelectBaseline={setBaselineArchId}
+            onSelectTarget={handleSelectArch}
+            delta={comparisonDelta}
+            currencySymbol={activeRegion.currencySymbol}
+          />
+        </main>
+
+        <footer className="site-footer">
+          <p className="footer-disclaimer">{CATALOG.disclaimer}</p>
+          <div className="footer-bar">
+            <span>WAYNE RESEARCH · STUTTGART · v{CATALOG.version}</span>
+            <div className="footer-links">
+              <a href="https://wayneresearch.com/research" target="_blank" rel="noreferrer">
+                RESEARCH
+              </a>
+              <a href="https://wayneresearch.com/ai-use" target="_blank" rel="noreferrer">
+                AI USE
+              </a>
+              <a
+                href="https://github.com/lucamatteoo/grid-to-chip/blob/main/LICENSE"
+                target="_blank"
+                rel="noreferrer"
+              >
+                MIT LICENSE
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </>
   );
 }

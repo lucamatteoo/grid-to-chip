@@ -1,11 +1,16 @@
-# grid-to-chip
+# grid-to-chip — Wayne Research
 
 [![CI Verification](https://github.com/lucamatteoo/grid-to-chip/actions/workflows/ci.yml/badge.svg)](https://github.com/lucamatteoo/grid-to-chip/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-000000.svg)](./LICENSE)
 
-**Live App:** [lucamatteoo.github.io/grid-to-chip](https://lucamatteoo.github.io/grid-to-chip/)
+**Live Simulator:** [lucamatteoo.github.io/grid-to-chip](https://lucamatteoo.github.io/grid-to-chip/) · **Research Lab:** [wayneresearch.com](https://wayneresearch.com/)
 
-An open-source, interactive **AI Data Center Power-Chain Visualizer** comparing **Legacy AC (54V, Silicon)**, **Modern AC (80 PLUS Ruby)**, and **Next-Gen 800V HVDC (SiC / GaN)**—translating electrical conversion physics directly into cooling cascade impact, rack busbar copper mass, OpEx, CO₂, and unlocked GPU compute capacity.
+An open-source, interactive **AI Data Center Power-Chain Visualizer** built as the engineering companion to our [Wayne Research](https://wayneresearch.com/research) publications:
+
+- [_Are Solid-State Transformers Ready for 800 VDC Data Centers?_](https://wayneresearch.com/research/solid-state-transformers-800-vdc)
+- [_The Anatomy of AI Power_](https://wayneresearch.com/research/anatomy-of-ai-power)
+
+It compares **Legacy AC (54V, Silicon)**, **Modern AC (80 PLUS Ruby)**, and **Next-Gen 800V HVDC (SiC / GaN)**—translating electrical conversion physics directly into cooling cascade impact, rack busbar copper mass, OpEx, CO₂, and unlocked GPU compute capacity.
 
 ---
 
@@ -22,7 +27,7 @@ In power-constrained data centers waiting years for new utility substations, cut
 
 ## What It Models
 
-- **Interactive SVG Sankey Energy Flow:** Live proportional power ribbons from utility entry to GPU silicon, with downward thermal conversion-loss branches per stage.
+- **Interactive Monochrome SVG Sankey Energy Flow (Light & Dark Mode):** Styled in the [Wayne Research](https://wayneresearch.com/) design system (`iA Writer Quattro` & `iA Writer Mono`), with proportional power ribbons and hatched thermal conversion-loss branches per stage.
 - **Two Planning Lenses:**
   - **Fixed IT Load:** Quantifies facility MW saved, cooling cascade avoided, annual & 5-year OpEx savings, and CO₂ reduction.
   - **Fixed Grid Feed (Power-Constrained):** Quantifies **unlocked GPU compute (+MW)** and additional AI racks freed on a fixed substation cap.
