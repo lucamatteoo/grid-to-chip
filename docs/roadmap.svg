@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1010" width="1400" height="1010" role="img" aria-label="Grid-to-Chip Project Blueprint and Step-by-Step Build Roadmap">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: "SF Mono", "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace; }
+      .title { font-size: 26px; font-weight: 600; fill: #141413; letter-spacing: -0.02em; }
+      .subtitle { font-size: 13.5px; font-weight: 400; fill: #575752; }
+      .section-label { font-size: 12px; font-weight: 600; fill: #575752; letter-spacing: 0.04em; }
+      .card-title { font-size: 14.5px; font-weight: 600; fill: #141413; }
+      .card-title-done { font-size: 14.5px; font-weight: 600; fill: #144526; }
+      .card-body { font-size: 12px; font-weight: 400; fill: #4A4A45; }
+      .card-body-done { font-size: 12px; font-weight: 400; fill: #1F5B35; }
+      .card-meta { font-size: 11px; font-weight: 500; fill: #767670; }
+      .card-meta-done { font-size: 11px; font-weight: 600; fill: #206A3B; }
+      .badge-text { font-size: 10.5px; font-weight: 600; }
+      .bar-label { font-size: 11.5px; font-weight: 600; fill: #FFFFFF; }
+      .legend-text { font-size: 11.5px; font-weight: 500; fill: #4A4A45; }
+      .pill-text { font-size: 11.5px; font-weight: 600; }
+    </style>
+
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#9E9E96" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#2D8A4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <!-- Subtle engineering dot grid -->
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#E3E3DC"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1400" height="1010" fill="#F8F8F5"/>
+  <rect width="1400" height="1010" fill="url(#dot-grid)" opacity="0.65"/>
+
+  <!-- ================= HEADER BAND ================= -->
+  <rect x="0" y="0" width="1400" height="104" fill="#FFFFFF"/>
+  <line x1="0" y1="104" x2="1400" y2="104" stroke="#E2E2DC" stroke-width="1"/>
+
+  <text x="40" y="46" class="sans title">grid-to-chip</text>
+  <rect x="200" y="27" width="152" height="24" rx="4" fill="#F1F1EC" stroke="#DCDBD4" stroke-width="1"/>
+  <text x="276" y="43" text-anchor="middle" class="mono badge-text" fill="#4A4A45">OPEN-SOURCE v1</text>
+
+  <text x="40" y="72" class="sans subtitle">AI Data Center Power-Chain Visualizer  ·  Legacy AC (54V) vs. 800V HVDC (SiC / GaN)  ·  Blueprint &amp; Live Progress</text>
+
+  <!-- Progress Counter Pill -->
+  <rect x="855" y="34" width="145" height="32" rx="6" fill="#E3F5E8" stroke="#2D8A4E" stroke-width="1"/>
+  <circle cx="875" cy="50" r="4.5" fill="#2D8A4E"/>
+  <text x="888" y="54" class="mono pill-text" fill="#144526">3 / 7 DONE</text>
+
+  <!-- Status Legend -->
+  <g transform="translate(1022, 34)">
+    <rect x="0" y="0" width="338" height="32" rx="6" fill="#F8F8F5" stroke="#E2E2DC" stroke-width="1"/>
+    <!-- Done -->
+    <rect x="12" y="9" width="14" height="14" rx="3" fill="#E3F5E8" stroke="#2D8A4E" stroke-width="1.2"/>
+    <text x="32" y="20" class="sans legend-text">Done</text>
+    <!-- Active -->
+    <rect x="82" y="9" width="14" height="14" rx="3" fill="#EBF3FC" stroke="#2563EB" stroke-width="1.2"/>
+    <text x="102" y="20" class="sans legend-text">In Progress</text>
+    <!-- Planned -->
+    <rect x="184" y="9" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#C8C8C0" stroke-width="1.2"/>
+    <text x="204" y="20" class="sans legend-text">Planned</text>
+    <!-- Future -->
+    <rect x="266" y="9" width="14" height="14" rx="3" fill="#F8F8F5" stroke="#B5B5AC" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="286" y="20" class="sans legend-text">v2+</text>
+  </g>
+
+  <!-- ================= BAND 1: SYSTEM ARCHITECTURE & RELATIONSHIPS ================= -->
+  <text x="40" y="136" class="mono section-label">01  SYSTEM STRUCTURE &amp; RELATIONSHIPS</text>
+  <text x="1360" y="136" text-anchor="end" class="sans card-meta">Every layer stays modular so v2+ features plug in cleanly</text>
+
+  <!-- Pillar 1: Physics Engine -->
+  <g transform="translate(40, 150)">
+    <rect x="0" y="0" width="405" height="248" rx="8" fill="#FFFFFF" stroke="#D8D8D0" stroke-width="1"/>
+    <rect x="0" y="0" width="405" height="4" rx="2" fill="#B45309"/>
+    <text x="20" y="34" class="sans card-title">Physics &amp; Conversion Engine</text>
+    <text x="385" y="34" text-anchor="end" class="mono card-meta">src/engine/</text>
+    <line x1="20" y1="48" x2="385" y2="48" stroke="#ECECE7" stroke-width="1"/>
+
+    <text x="20" y="72" class="sans card-body" font-weight="600">Stage-by-Stage Efficiency Cascade</text>
+    <text x="20" y="90" class="mono card-meta">Grid → Trafo/SST → UPS → Bus → Shelf → VRM → GPU</text>
+
+    <text x="20" y="118" class="sans card-body" font-weight="600">Cooling Cascade Multiplier (Schneider Logic)</text>
+    <text x="20" y="136" class="sans card-body">1 W conversion loss adds +(PUE - 1) W chiller load</text>
+
+    <text x="20" y="164" class="sans card-body" font-weight="600">Rack Current &amp; Copper Physics (I = P / V)</text>
+    <text x="20" y="182" class="sans card-body">54V (~18.5 kA/MW, ~200 kg Cu) vs. 800V (~1.25 kA)</text>
+
+    <rect x="20" y="202" width="365" height="30" rx="5" fill="#FEF3C7" stroke="#F5D08A" stroke-width="1"/>
+    <text x="202.5" y="221" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#92400E">Pure TS math · Unit-tested · Public data only</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="445" y1="260" x2="492" y2="260" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+  <text x="469" y="250" text-anchor="middle" class="mono" font-size="9.5" fill="#0F766E">flows</text>
+
+  <!-- Pillar 2: Visual Interface -->
+  <g transform="translate(497, 150)">
+    <rect x="0" y="0" width="406" height="248" rx="8" fill="#FFFFFF" stroke="#D8D8D0" stroke-width="1"/>
+    <rect x="0" y="0" width="406" height="4" rx="2" fill="#141413"/>
+    <text x="20" y="34" class="sans card-title">Swiss Precision Interface</text>
+    <text x="386" y="34" text-anchor="end" class="mono card-meta">src/components/</text>
+    <line x1="20" y1="48" x2="386" y2="48" stroke="#ECECE7" stroke-width="1"/>
+
+    <text x="20" y="72" class="sans card-body" font-weight="600">Hero: Interactive SVG Sankey Flow</text>
+    <text x="20" y="90" class="sans card-body">Graphite = delivered MW · Copper = thermal heat loss</text>
+
+    <text x="20" y="118" class="sans card-body" font-weight="600">Two Planning Lenses (1-Click Toggle)</text>
+    <text x="20" y="136" class="sans card-body">Fixed IT Load (OpEx)  ↔  Fixed Grid Feed (+MW GPUs)</text>
+
+    <text x="20" y="164" class="sans card-body" font-weight="600">Quiet, Tactile Craft (Design Skills)</text>
+    <text x="20" y="182" class="sans card-body">1:1 sliders · tabular-nums · bounce: 0 · progressive UI</text>
+
+    <rect x="20" y="202" width="366" height="30" rx="5" fill="#F3F3EE" stroke="#DFDFD8" stroke-width="1"/>
+    <text x="203" y="221" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#3B3B37">No AI-slop cards · No neon glow · English UI</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="903" y1="260" x2="950" y2="260" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+  <text x="927" y="250" text-anchor="middle" class="mono" font-size="9.5" fill="#0F766E">KPIs</text>
+
+  <!-- Feedback Arrow 3 -> 1 (JSON Presets) -->
+  <path d="M 1157 398 L 1157 416 L 242 416 L 242 401" fill="none" stroke="#9E9E96" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+  <rect x="595" y="406" width="210" height="18" rx="4" fill="#F8F8F5"/>
+  <text x="700" y="418" text-anchor="middle" class="mono" font-size="10" fill="#6F6F69">architectures.json feeds engine</text>
+
+  <!-- Pillar 3: Business Case & Open Source -->
+  <g transform="translate(955, 150)">
+    <rect x="0" y="0" width="405" height="248" rx="8" fill="#FFFFFF" stroke="#D8D8D0" stroke-width="1"/>
+    <rect x="0" y="0" width="405" height="4" rx="2" fill="#0F766E"/>
+    <text x="20" y="34" class="sans card-title">Business Case &amp; Open-Source Hub</text>
+    <text x="385" y="34" text-anchor="end" class="mono card-meta">src/data/ + docs/</text>
+    <line x1="20" y1="48" x2="385" y2="48" stroke="#ECECE7" stroke-width="1"/>
+
+    <text x="20" y="72" class="sans card-body" font-weight="600">WiIng Financial &amp; Carbon Output</text>
+    <text x="20" y="90" class="sans card-body">Annual &amp; 5-Yr OpEx (€/$), CO₂ (t/yr), +MW unlocked</text>
+
+    <text x="20" y="118" class="sans card-body" font-weight="600">Community-Extensible Presets</text>
+    <text x="20" y="136" class="sans card-body">120 kW Rack · 10 MW Cluster · 100 MW Hyperscale</text>
+
+    <text x="20" y="164" class="sans card-body" font-weight="600">Public Repo &amp; Career Artifact</text>
+    <text x="20" y="182" class="sans card-body">MIT License · Cited public sources · GitHub Pages</text>
+
+    <rect x="20" y="202" width="365" height="30" rx="5" fill="#E6F7F5" stroke="#99E0D8" stroke-width="1"/>
+    <text x="202.5" y="221" text-anchor="middle" class="mono" font-size="10.5" font-weight="500" fill="#0F5C56">PR-friendly JSON · lucamatteoo/grid-to-chip</text>
+  </g>
+
+  <!-- ================= BAND 2: STEP-BY-STEP BUILD PLAN ================= -->
+  <text x="40" y="456" class="mono section-label">02  STEP-BY-STEP BUILD ROADMAP  (BOXES TURN GREEN AS EACH STEP COMPLETES)</text>
+
+  <!-- ROW 1: STEPS 0, 1, 2, 3 -->
+
+  <!-- STEP 0: DONE (GREEN!) -->
+  <g transform="translate(40, 474)">
+    <rect x="0" y="0" width="300" height="142" rx="8" fill="#E3F5E8" stroke="#2D8A4E" stroke-width="1.8"/>
+    <rect x="16" y="15" width="70" height="21" rx="4" fill="#2D8A4E"/>
+    <text x="51" y="29" text-anchor="middle" class="mono badge-text" fill="#FFFFFF">STEP 0 ✓</text>
+    <text x="284" y="29" text-anchor="end" class="mono card-meta-done">DONE</text>
+
+    <text x="16" y="58" class="sans card-title-done">Research, Skills &amp; Spec</text>
+    <text x="16" y="79" class="sans card-body-done">• 7 design skills + OSS gap analyzed</text>
+    <text x="16" y="97" class="sans card-body-done">• NVIDIA / Infineon / OCP / Schneider data</text>
+    <text x="16" y="115" class="sans card-body-done">• English UI + Swiss Light theme locked</text>
+  </g>
+
+  <!-- Arrow 0 -> 1 -->
+  <line x1="340" y1="545" x2="377" y2="545" stroke="#2D8A4E" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- STEP 1: DONE (GREEN!) -->
+  <g transform="translate(380, 474)">
+    <rect x="0" y="0" width="300" height="142" rx="8" fill="#E3F5E8" stroke="#2D8A4E" stroke-width="1.8"/>
+    <rect x="16" y="15" width="70" height="21" rx="4" fill="#2D8A4E"/>
+    <text x="51" y="29" text-anchor="middle" class="mono badge-text" fill="#FFFFFF">STEP 1 ✓</text>
+    <text x="284" y="29" text-anchor="end" class="mono card-meta-done">DONE</text>
+
+    <text x="16" y="58" class="sans card-title-done">Scaffold &amp; Git Setup</text>
+    <text x="16" y="79" class="sans card-body-done">• Vite 8 + React 19 + Strict TS + Biome 2</text>
+    <text x="16" y="97" class="sans card-body-done">• @poteto verification CI &amp; feature map</text>
+    <text x="16" y="115" class="sans card-body-done">• Swiss tokens, Git (lucamatteoo) &amp; MIT</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="680" y1="545" x2="717" y2="545" stroke="#2D8A4E" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- STEP 2: DONE (GREEN!) -->
+  <g transform="translate(720, 474)">
+    <rect x="0" y="0" width="300" height="142" rx="8" fill="#E3F5E8" stroke="#2D8A4E" stroke-width="1.8"/>
+    <rect x="16" y="15" width="70" height="21" rx="4" fill="#2D8A4E"/>
+    <text x="51" y="29" text-anchor="middle" class="mono badge-text" fill="#FFFFFF">STEP 2 ✓</text>
+    <text x="284" y="29" text-anchor="end" class="mono card-meta-done">DONE</text>
+
+    <text x="16" y="58" class="sans card-title-done">Physics &amp; TCO Engine</text>
+    <text x="16" y="79" class="sans card-body-done">• OCP / Ruby / 800V JSON + Zod guard</text>
+    <text x="16" y="97" class="sans card-body-done">• Loss cascade, cooling PUE &amp; copper math</text>
+    <text x="16" y="115" class="sans card-body-done">• 8 unit tests proving conservation ✓</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="1020" y1="545" x2="1057" y2="545" stroke="#2D8A4E" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- STEP 3: NEXT -->
+  <g transform="translate(1060, 474)">
+    <rect x="0" y="0" width="300" height="142" rx="8" fill="#FFFFFF" stroke="#D4D4CC" stroke-width="1.2"/>
+    <rect x="16" y="15" width="60" height="21" rx="4" fill="#F0F0EA" stroke="#D4D4CC" stroke-width="1"/>
+    <text x="46" y="29" text-anchor="middle" class="mono badge-text" fill="#4A4A45">STEP 3</text>
+    <text x="284" y="29" text-anchor="end" class="mono card-meta">NEXT</text>
+
+    <text x="16" y="58" class="sans card-title">Live Sankey &amp; Hero UI</text>
+    <text x="16" y="79" class="sans card-body">• Custom precision SVG Sankey diagram</text>
+    <text x="16" y="97" class="sans card-body">• Zero-latency sliders &amp; preset selector</text>
+    <text x="16" y="115" class="sans card-body">• Tabular KPI strip (€/yr, MW, CO₂, Cu)</text>
+  </g>
+
+  <!-- Row 1 -> Row 2 clean stepped connector -->
+  <path d="M 1210 616 L 1210 636 L 190 636 L 190 653" fill="none" stroke="#9E9E96" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+
+  <!-- ROW 2: STEPS 4, 5, 6, FUTURE v2+ -->
+
+  <!-- STEP 4: PLANNED -->
+  <g transform="translate(40, 656)">
+    <rect x="0" y="0" width="300" height="142" rx="8" fill="#FFFFFF" stroke="#D4D4CC" stroke-width="1.2"/>
+    <rect x="16" y="15" width="60" height="21" rx="4" fill="#F0F0EA" stroke="#D4D4CC" stroke-width="1"/>
+    <text x="46" y="29" text-anchor="middle" class="mono badge-text" fill="#4A4A45">STEP 4</text>
+    <text x="284" y="29" text-anchor="end" class="mono card-meta">PLANNED</text>
+
+    <text x="16" y="58" class="sans card-title">Compare &amp; Stage Inspector</text>
+    <text x="16" y="79" class="sans card-body">• Fixed IT Load ↔ Power-Constrained Grid</text>
+    <text x="16" y="97" class="sans card-body">• Side-by-side AC vs. 800V delta breakdown</text>
+    <text x="16" y="115" class="sans card-body">• Click any stage to inspect &amp; tune %</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="340" y1="727" x2="377" y2="727" stroke="#9E9E96" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+
+  <!-- STEP 5: PLANNED -->
+  <g transform="translate(380, 656)">
+    <rect x="0" y="0" width="300" height="142" rx="8" fill="#FFFFFF" stroke="#D4D4CC" stroke-width="1.2"/>
+    <rect x="16" y="15" width="60" height="21" rx="4" fill="#F0F0EA" stroke="#D4D4CC" stroke-width="1"/>
+    <text x="46" y="29" text-anchor="middle" class="mono badge-text" fill="#4A4A45">STEP 5</text>
+    <text x="284" y="29" text-anchor="end" class="mono card-meta">PLANNED</text>
+
+    <text x="16" y="58" class="sans card-title">Quieter &amp; Distill Polish</text>
+    <text x="16" y="79" class="sans card-body">• Cut clutter, align grid, refine hierarchy</text>
+    <text x="16" y="97" class="sans card-body">• Fluid spring transitions &amp; reduced-motion</text>
+    <text x="16" y="115" class="sans card-body">• Live browser &amp; mobile QA verification</text>
+  </g>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="680" y1="727" x2="717" y2="727" stroke="#9E9E96" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+
+  <!-- STEP 6: PLANNED -->
+  <g transform="translate(720, 656)">
+    <rect x="0" y="0" width="300" height="142" rx="8" fill="#FFFFFF" stroke="#D4D4CC" stroke-width="1.2"/>
+    <rect x="16" y="15" width="60" height="21" rx="4" fill="#F0F0EA" stroke="#D4D4CC" stroke-width="1"/>
+    <text x="46" y="29" text-anchor="middle" class="mono badge-text" fill="#4A4A45">STEP 6</text>
+    <text x="284" y="29" text-anchor="end" class="mono card-meta">PLANNED</text>
+
+    <text x="16" y="58" class="sans card-title">GitHub Launch &amp; Deploy</text>
+    <text x="16" y="79" class="sans card-body">• Push to lucamatteoo/grid-to-chip</text>
+    <text x="16" y="97" class="sans card-body">• Auto-deploy live site on GitHub Pages</text>
+    <text x="16" y="115" class="sans card-body">• Cited README + CONTRIBUTING guide</text>
+  </g>
+
+  <!-- Arrow 6 -> v2+ -->
+  <line x1="1020" y1="727" x2="1057" y2="727" stroke="#9E9E96" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+
+  <!-- FUTURE v2+: EXPANDABLE -->
+  <g transform="translate(1060, 656)">
+    <rect x="0" y="0" width="300" height="142" rx="8" fill="#F4F4EF" stroke="#B5B5AC" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <rect x="16" y="15" width="68" height="21" rx="4" fill="#E8E8E1"/>
+    <text x="50" y="29" text-anchor="middle" class="mono badge-text" fill="#575752">v2+ LAB</text>
+    <text x="284" y="29" text-anchor="end" class="mono card-meta">EXTENDABLE</text>
+
+    <text x="16" y="58" class="sans card-title" fill="#3B3B37">Future Expansion Track</text>
+    <text x="16" y="79" class="sans card-body">• Air vs. Liquid Cooling PUE module</text>
+    <text x="16" y="97" class="sans card-body">• ±400V / MVDC / BESS Peak-Shaving</text>
+    <text x="16" y="115" class="sans card-body">• Exportable PDF/CSV Management Report</text>
+  </g>
+
+  <!-- ================= BAND 3: SCOPE PROPORTIONS & WEIGHTING ================= -->
+  <text x="40" y="836" class="mono section-label">03  BUILD FOCUS &amp; EFFORT PROPORTIONS</text>
+
+  <g transform="translate(40, 850)">
+    <rect x="0" y="0" width="1320" height="114" rx="8" fill="#FFFFFF" stroke="#D8D8D0" stroke-width="1"/>
+
+    <!-- Segmented Proportion Bar (width = 1280, x = 20) -->
+    <!-- 30% = 384 | 35% = 448 | 20% = 256 | 15% = 192 -->
+    <g transform="translate(20, 22)">
+      <rect x="0" y="0" width="380" height="32" rx="4" fill="#B45309"/>
+      <text x="190" y="20" text-anchor="middle" class="sans bar-label">30%  Physics &amp; Verified Data</text>
+
+      <rect x="384" y="0" width="444" height="32" rx="4" fill="#1F2937"/>
+      <text x="606" y="20" text-anchor="middle" class="sans bar-label">35%  Swiss UI &amp; Live SVG Sankey</text>
+
+      <rect x="832" y="0" width="252" height="32" rx="4" fill="#0F766E"/>
+      <text x="958" y="20" text-anchor="middle" class="sans bar-label">20%  WiIng TCO &amp; Grid Mode</text>
+
+      <rect x="1088" y="0" width="192" height="32" rx="4" fill="#2D8A4E"/>
+      <text x="1184" y="20" text-anchor="middle" class="sans bar-label">15%  OSS &amp; Deploy</text>
+    </g>
+
+    <!-- Explanations under bar -->
+    <text x="20" y="82" class="sans card-body">
+      <tspan font-weight="600" fill="#141413">Living Document:</tspan>
+      <tspan> Each finished step above turns solid green. New modules from your studies or bachelor thesis can be appended to the v2+ track anytime.</tspan>
+    </text>
+    <text x="1300" y="82" text-anchor="end" class="mono card-meta">docs/roadmap.svg</text>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+:root {
+  /* Swiss Light Canvas — warm tinted neutrals (90% of the surface) */
+  --bg-canvas: #f8f8f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f1ec;
+  --bg-hover: #eaeae3;
+
+  /* Hairline structure */
+  --border-subtle: #e4e4dd;
+  --border-default: #d5d5cc;
+  --border-strong: #b8b8ae;
+
+  /* Ink hierarchy */
+  --ink-primary: #141413;
+  --ink-secondary: #52524d;
+  --ink-muted: #7a7a73;
+
+  /* Semantic engineering accents (10% rule — never decorative) */
+  --accent-flow: #1f2937; /* Delivered electrical power */
+  --accent-loss: #b45309; /* Thermal conversion loss (copper/amber) */
+  --accent-loss-soft: #fef3c7;
+  --accent-loss-border: #f5d08a;
+  --accent-gain: #0f766e; /* 800V HVDC efficiency delta / savings */
+  --accent-gain-soft: #e6f7f5;
+  --accent-gain-border: #99e0d8;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+
+  /* Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+
+  /* Spacing rhythm (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* Geometry — quiet, consistent radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* Motion — critically damped, zero bounce */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-fast: 120ms;
+  --duration-base: 240ms;
+}

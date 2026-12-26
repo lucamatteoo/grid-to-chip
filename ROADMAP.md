@@ -1,0 +1,51 @@
+# `grid-to-chip` — Project Blueprint & Living Roadmap
+
+![Grid-to-Chip Blueprint & Roadmap](./docs/roadmap.svg)
+
+## Vision
+
+An open-source, interactive **AI Data Center Grid-to-Chip Power-Chain Visualizer** comparing **Legacy AC (54V, Silicon)** against **Modern 800V HVDC (SiC / GaN)** — translating electrical conversion physics into clear management KPIs (OpEx, CO₂, copper mass, and unlocked GPU compute MW under fixed grid limits).
+
+- **UI Language:** English
+- **Visual Direction:** Quiet, Swiss-Engineering Light Theme (`minimal.gallery` / Dieter Rams / Apple fluid precision)
+- **Data Policy:** Publicly available engineering literature & industry benchmarks only (NVIDIA, OCP, Infineon public publications, Schneider Electric Energy Logic, SemiAnalysis).
+
+---
+
+## Step-by-Step Build Checklist
+
+- [x] **Step 0 — Research, Skills & Spec** _(Done — Green in SVG)_
+  - Synthesized 7 design/product skills (`frontend-design`, `canvas-design`, `quieter`, `distill`, `apple-design`, `animation-vocabulary`, `grill-me`)
+  - Validated market gap & public Grid-to-Chip engineering benchmarks
+  - Locked English UI & Swiss Light design direction
+- [x] **Step 1 — Scaffold & Git Setup** _(Done — Green in SVG)_
+  - Initialized Vite 8 + React 19 + Strict TypeScript + Biome 2.6 (`@poteto` hard guardrails)
+  - Added single verification gate (`npm run check`), GitHub Actions CI + Pages deploy, and compact `docs/feature-map.md`
+  - Set up Swiss design tokens (`src/styles/tokens.css`), Git identity (`lucamatteoo`), MIT license, `.gitignore`
+- [x] **Step 2 — Physics & TCO Engine** _(Done — Green in SVG)_
+  - Created `src/data/architectures.json` with 3 public topologies (Legacy AC 54V, Modern AC 80 PLUS Ruby 54V, 800V HVDC SiC/GaN) citing OCP, NVIDIA, 80 PLUS Ruby, Infineon public papers, Schneider Electric & SemiAnalysis
+  - Added strict `zod` schema guardrail (`src/engine/schema.ts`) & pure TypeScript physics/TCO engine (`src/engine/physics.ts`)
+  - Verified with 8 automated unit tests (`src/engine/physics.test.ts`) proving energy conservation, indoor-only cooling cascade, copper physics, and +MW unlocked under fixed grid feed
+- [ ] **Step 3 — Live Sankey & Hero UI**
+  - Build custom, responsive SVG Sankey flow diagram
+  - Wire zero-latency 1:1 sliders, preset selector, and tabular KPI strip
+- [ ] **Step 4 — Compare Mode & Stage Inspector**
+  - Add side-by-side Legacy AC vs. 800V HVDC comparison & delta metrics
+  - Add `Fixed IT Load` ↔ `Power-Constrained Grid (+MW unlocked)` toggle
+  - Progressive disclosure: click any stage to inspect topology notes & fine-tune efficiency
+- [ ] **Step 5 — Quieter & Distill Design Pass**
+  - Remove visual noise, verify spacing rhythm, typography, `bounce: 0` transitions, and `prefers-reduced-motion`
+  - Full live browser & mobile QA check
+- [ ] **Step 6 — GitHub Launch & Live Deploy**
+  - Push to `lucamatteoo/grid-to-chip`
+  - Enable automated GitHub Pages deployment
+  - Write clean `README.md` (with source citations) & `CONTRIBUTING.md` (how to add new presets via PR)
+
+---
+
+## Future Expansion Track (`v2+`)
+
+- [ ] **Air vs. Liquid Cooling PUE Module** (Direct-to-Chip vs. Air Cooling TCO)
+- [ ] **Additional Topologies** (`±400V DC`, `MVDC`, `ORv3 48V`, `BESS Peak-Shaving`)
+- [ ] **Site Location Presets** (Frankfurt, Stockholm, Texas, Ireland — electricity price, CO₂ intensity, free-cooling hours)
+- [ ] **Management Export** (One-click PDF/CSV summary for presentations & thesis work)
