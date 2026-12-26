@@ -36,5 +36,5 @@ Most contributions only need changes in [`src/data/architectures.json`](./src/da
 ## Engineering Conventions
 
 - **Derived state over effects:** Keep physics and formatting pure in `src/engine/`; avoid `useEffect` in UI components (enforced by Biome).
-- **Quiet Swiss UI:** Keep visual additions calm, high-contrast, and free of decorative clutter.
+- **Wayne Research Monochrome UI:** Keep visual additions pure monochrome (`#FFFFFF` / `#030303`), `0px` corners, `iA Writer` typography, and free of decorative clutter.
 - **Keep `docs/feature-map.md` updated** when adding new user-facing controls or modes.
