@@ -38,10 +38,10 @@ An open-source, interactive **AI Data Center Grid-to-Chip Power-Chain Visualizer
   - Extracted pure Sankey layout math (`src/engine/sankeyLayout.ts`) with automated non-overlap layout invariant tests (`src/engine/sankeyLayout.test.ts`)
   - Crafted custom Swiss precision range sliders, engraved Sankey ribbon rails, mobile horizontal scroll support, substation cooling readout, and 1-click executive summary copy
   - Verified live GitHub Pages deployment (`HTTP 200`) and full `npm run check` (12/12 tests passing, 0 errors/warnings)
-- [ ] **Step 6 — GitHub Launch & Live Deploy**
-  - Push to `lucamatteoo/grid-to-chip`
-  - Enable automated GitHub Pages deployment
-  - Write clean `README.md` (with source citations) & `CONTRIBUTING.md` (how to add new presets via PR)
+- [x] **Step 6 — GitHub Launch & Live Deploy** _(Done — Green in SVG)_
+  - Published live at `https://lucamatteoo.github.io/grid-to-chip/` with automated GitHub Actions CI & Pages deployment
+  - Added full `README.md` (equations, OCP/NVIDIA/80 PLUS Ruby/Infineon/Schneider/SemiAnalysis citations) & `CONTRIBUTING.md`
+  - Configured GitHub repo homepage, discoverable topics, and starter `good first issue` tickets for v2+ contributors
 
 ---
 
