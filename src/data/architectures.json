@@ -1,0 +1,300 @@
+{
+  "version": "1.0.0",
+  "disclaimer": "All stage efficiencies, copper benchmarks, and grid factors are compiled strictly from publicly available industry standards and engineering literature (OCP, NVIDIA, 80 PLUS Ruby/Titanium, Infineon public publications, Schneider Electric Energy Logic, SemiAnalysis).",
+  "architectures": [
+    {
+      "id": "legacy-ac-54v",
+      "name": "Legacy AC → 54V (Silicon)",
+      "shortName": "Legacy AC 54V",
+      "category": "legacy",
+      "rackBusVoltageV": 54,
+      "copperKgPerMW": 200,
+      "semiconductorStack": "Silicon IGBT / Si Superjunction MOSFET",
+      "summary": "Conventional multi-stage AC facility distribution feeding 48V–54V rack power shelves (OCP ORv3 baseline).",
+      "references": [
+        "Open Compute Project (OCP) Open Rack v3 (ORv3) Power Shelf Specification",
+        "Schneider Electric Data Center Science Center White Paper 15 (Energy Logic)",
+        "SemiAnalysis AI Rack Power Delivery Analysis (54V busbar scaling)"
+      ],
+      "stages": [
+        {
+          "id": "mv-transformer",
+          "name": "MV Transformer",
+          "shortName": "MV Trafo",
+          "voltageConversion": "13.8–35 kV AC → 480 V AC",
+          "defaultEfficiency": 0.985,
+          "minEfficiency": 0.96,
+          "maxEfficiency": 0.995,
+          "location": "outdoor",
+          "technology": "Oil/dry-type line-frequency transformer",
+          "note": "Steps medium-voltage utility power down to facility low-voltage AC. Located outdoors, so core/winding heat does not load indoor chillers."
+        },
+        {
+          "id": "central-ups",
+          "name": "Double-Conversion UPS",
+          "shortName": "UPS",
+          "voltageConversion": "480 V AC → DC → 480 V AC",
+          "defaultEfficiency": 0.955,
+          "minEfficiency": 0.9,
+          "maxEfficiency": 0.99,
+          "location": "indoor",
+          "technology": "Silicon IGBT online double-conversion",
+          "note": "Protects against utility outages via AC-DC-AC conversion. Heat rejected inside the power room adds directly to cooling load."
+        },
+        {
+          "id": "pdu-distribution",
+          "name": "Floor PDU & Busway",
+          "shortName": "PDU / AC Bus",
+          "voltageConversion": "480 V AC → 415 V AC",
+          "defaultEfficiency": 0.985,
+          "minEfficiency": 0.96,
+          "maxEfficiency": 0.995,
+          "location": "indoor",
+          "technology": "Step-down PDU & copper AC feeders",
+          "note": "Distributes three-phase AC across the data hall to server rows."
+        },
+        {
+          "id": "rack-psu",
+          "name": "Rack PSU (AC–DC)",
+          "shortName": "Rack PSU",
+          "voltageConversion": "415 V AC → 54 V DC",
+          "defaultEfficiency": 0.955,
+          "minEfficiency": 0.9,
+          "maxEfficiency": 0.985,
+          "location": "indoor",
+          "technology": "Silicon PFC + resonant converter (80 PLUS Titanium class)",
+          "note": "Rectifies rack-level AC into a 54V DC rack busbar inside the IT cabinet."
+        },
+        {
+          "id": "ibc-busbar",
+          "name": "54V Busbar & IBC",
+          "shortName": "54V Bus / IBC",
+          "voltageConversion": "54 V DC → 12 V DC",
+          "defaultEfficiency": 0.975,
+          "minEfficiency": 0.94,
+          "maxEfficiency": 0.992,
+          "location": "indoor",
+          "technology": "Heavy copper busbar + intermediate bus converter",
+          "note": "High currents at 54V (~18.5 kA per MW) drive heavy copper mass and I²R conduction losses."
+        },
+        {
+          "id": "gpu-vrm",
+          "name": "GPU VRM / PoL",
+          "shortName": "GPU VRM",
+          "voltageConversion": "12 V DC → ~0.8 V Core",
+          "defaultEfficiency": 0.915,
+          "minEfficiency": 0.85,
+          "maxEfficiency": 0.965,
+          "location": "indoor",
+          "technology": "Lateral multi-phase synchronous buck",
+          "note": "Delivers hundreds of amps at sub-1V directly to AI accelerator dies under sharp workload transients."
+        }
+      ]
+    },
+    {
+      "id": "modern-ac-ruby-54v",
+      "name": "Modern AC → 54V (80 PLUS Ruby)",
+      "shortName": "AC Ruby 54V",
+      "category": "modern-ac",
+      "rackBusVoltageV": 54,
+      "copperKgPerMW": 185,
+      "semiconductorStack": "SiC UPS + SiC/GaN 80 PLUS Ruby PSU",
+      "summary": "Best-in-class AC distribution upgraded with high-efficiency SiC UPS and 80 PLUS Ruby (96.5% peak) rack power shelves.",
+      "references": [
+        "CLEAResult 80 PLUS Ruby Data Center PSU Standard (96.5% at 50% load)",
+        "Open Compute Project (OCP) ORv3 High Power Rack Architecture"
+      ],
+      "stages": [
+        {
+          "id": "mv-transformer",
+          "name": "High-Eff. MV Transformer",
+          "shortName": "MV Trafo",
+          "voltageConversion": "13.8–35 kV AC → 480 V AC",
+          "defaultEfficiency": 0.99,
+          "minEfficiency": 0.97,
+          "maxEfficiency": 0.996,
+          "location": "outdoor",
+          "technology": "Low-loss amorphous/grain-oriented transformer",
+          "note": "Outdoor utility-grade high-efficiency step-down transformer."
+        },
+        {
+          "id": "sic-ups",
+          "name": "SiC Modular UPS",
+          "shortName": "SiC UPS",
+          "voltageConversion": "480 V AC → DC → 480 V AC",
+          "defaultEfficiency": 0.975,
+          "minEfficiency": 0.94,
+          "maxEfficiency": 0.992,
+          "location": "indoor",
+          "technology": "Silicon Carbide inverter / high-efficiency eco topology",
+          "note": "SiC MOSFETs cut switching losses inside the UPS compared to legacy Si IGBTs."
+        },
+        {
+          "id": "overhead-busway",
+          "name": "Overhead Busway & PDU",
+          "shortName": "AC Busway",
+          "voltageConversion": "480 V AC → 415 V AC",
+          "defaultEfficiency": 0.99,
+          "minEfficiency": 0.97,
+          "maxEfficiency": 0.996,
+          "location": "indoor",
+          "technology": "Overhead aluminum/copper busway",
+          "note": "Shortened overhead runs reduce facility distribution losses."
+        },
+        {
+          "id": "ruby-psu",
+          "name": "80 PLUS Ruby Power Shelf",
+          "shortName": "Ruby PSU",
+          "voltageConversion": "415 V AC → 54 V DC",
+          "defaultEfficiency": 0.965,
+          "minEfficiency": 0.92,
+          "maxEfficiency": 0.985,
+          "location": "indoor",
+          "technology": "SiC/GaN 80 PLUS Ruby (96.5% peak standard)",
+          "note": "2025/2026 top-tier data center PSU standard targeting high-density AI shelves."
+        },
+        {
+          "id": "ibc-busbar",
+          "name": "54V Busbar & Regulated IBC",
+          "shortName": "54V Bus / IBC",
+          "voltageConversion": "54 V DC → 12 V / 6 V DC",
+          "defaultEfficiency": 0.98,
+          "minEfficiency": 0.95,
+          "maxEfficiency": 0.993,
+          "location": "indoor",
+          "technology": "GaN switched-tank / LLC intermediate bus converter",
+          "note": "Still constrained by high 54V rack currents as rack densities approach 600 kW–1 MW."
+        },
+        {
+          "id": "gpu-vrm",
+          "name": "Multi-Phase GPU VRM",
+          "shortName": "GPU VRM",
+          "voltageConversion": "12 V / 6 V → ~0.8 V Core",
+          "defaultEfficiency": 0.93,
+          "minEfficiency": 0.87,
+          "maxEfficiency": 0.965,
+          "location": "indoor",
+          "technology": "High-density DrMOS / coupled-inductor PoL",
+          "note": "Improved silicon stages and coupled inductors reduce board-level power losses."
+        }
+      ]
+    },
+    {
+      "id": "hvdc-800v-wbg",
+      "name": "800V HVDC Grid-to-Chip (SiC / GaN)",
+      "shortName": "800V HVDC",
+      "category": "hvdc-800v",
+      "rackBusVoltageV": 800,
+      "copperKgPerMW": 110,
+      "semiconductorStack": "SiC SST/Rectifier + SiC/GaN 800V LLC + Vertical PoL",
+      "summary": "Direct medium-voltage to 800V DC distribution eliminating redundant AC-DC-AC stages, cutting losses nearly in half and reducing copper ~45%.",
+      "references": [
+        "NVIDIA 800 VDC Architecture for Next-Generation AI Infrastructure",
+        "Open Compute Project (OCP) ±400V / 800V HVDC Power Distribution Initiatives",
+        "Infineon Public Grid-to-Core Wide-Bandgap (SiC/GaN) AI Data Center Publications"
+      ],
+      "stages": [
+        {
+          "id": "sst-rectifier",
+          "name": "Grid-to-800V SiC SST / Rectifier",
+          "shortName": "SiC SST",
+          "voltageConversion": "13.8–35 kV AC → 800 V DC",
+          "defaultEfficiency": 0.98,
+          "minEfficiency": 0.95,
+          "maxEfficiency": 0.992,
+          "location": "outdoor",
+          "technology": "SiC Solid-State Transformer / industrial rectifier + DC BESS",
+          "note": "Converts utility MV AC straight to 800V DC at the perimeter with direct DC battery backup—eliminating central AC-DC-AC UPS conversions."
+        },
+        {
+          "id": "hvdc-busway",
+          "name": "800V HVDC Busway & DC Protection",
+          "shortName": "800V Bus",
+          "voltageConversion": "800 V DC Facility Distribution",
+          "defaultEfficiency": 0.994,
+          "minEfficiency": 0.98,
+          "maxEfficiency": 0.998,
+          "location": "indoor",
+          "technology": "800V DC trunk busway + solid-state DC breaker (SiC)",
+          "note": "15× higher voltage than 54V slashes current to ~1,250 A per MW, cutting resistive I²R losses and copper mass by ~45%."
+        },
+        {
+          "id": "rack-dcx-shelf",
+          "name": "800V → 48V/12V Rack Power Shelf",
+          "shortName": "800V DCX",
+          "voltageConversion": "800 V DC → 48 V / 12 V DC",
+          "defaultEfficiency": 0.972,
+          "minEfficiency": 0.94,
+          "maxEfficiency": 0.988,
+          "location": "indoor",
+          "technology": "Multi-level stacked SiC & GaN LLC resonant DCX",
+          "note": "Disaggregated sidecar or rack power shelf using soft-switching SiC/GaN to hit ultra-high power density."
+        },
+        {
+          "id": "vertical-vrm",
+          "name": "Vertical Power Delivery (VPD / PoL)",
+          "shortName": "Vertical VRM",
+          "voltageConversion": "48 V / 12 V → ~0.8 V Core",
+          "defaultEfficiency": 0.94,
+          "minEfficiency": 0.89,
+          "maxEfficiency": 0.97,
+          "location": "indoor",
+          "technology": "Backside vertical multi-phase PoL directly beneath GPU",
+          "note": "Shortens current path through the substrate, cutting PDN resistive loss under 1,000W+ GPU loads."
+        }
+      ]
+    }
+  ],
+  "scalePresets": [
+    {
+      "id": "rack-120kw",
+      "name": "120 kW AI Rack",
+      "description": "Single liquid-cooled Blackwell-class rack (NVL72 scale)",
+      "targetMW": 0.12,
+      "rackPowerKW": 120,
+      "coolingOverheadFactor": 0.15
+    },
+    {
+      "id": "cluster-10mw",
+      "name": "10 MW AI Cluster",
+      "description": "Mid-size enterprise / colocation AI hall",
+      "targetMW": 10,
+      "rackPowerKW": 120,
+      "coolingOverheadFactor": 0.25
+    },
+    {
+      "id": "hyperscale-100mw",
+      "name": "100 MW AI Factory",
+      "description": "Hyperscale power-constrained AI campus (600 kW Rubin-class racks)",
+      "targetMW": 100,
+      "rackPowerKW": 600,
+      "coolingOverheadFactor": 0.2
+    }
+  ],
+  "regionPresets": [
+    {
+      "id": "de",
+      "name": "Germany (DE)",
+      "currency": "EUR",
+      "currencySymbol": "€",
+      "electricityPricePerKWh": 0.18,
+      "gridCarbonGPerKWh": 380
+    },
+    {
+      "id": "se",
+      "name": "Sweden / Nordics (SE)",
+      "currency": "EUR",
+      "currencySymbol": "€",
+      "electricityPricePerKWh": 0.065,
+      "gridCarbonGPerKWh": 30
+    },
+    {
+      "id": "us",
+      "name": "United States (US Avg)",
+      "currency": "USD",
+      "currencySymbol": "$",
+      "electricityPricePerKWh": 0.085,
+      "gridCarbonGPerKWh": 370
+    }
+  ]
+}
