@@ -4,6 +4,7 @@ import type { ArchitectureSimulationResult } from '../engine/physics';
 interface SankeyDiagramProps {
   result: ArchitectureSimulationResult;
   selectedStageId: string | null;
+  customizedStageIds: ReadonlySet<string>;
   onSelectStage: (stageId: string | null) => void;
 }
 
@@ -56,7 +57,12 @@ function lossBranchPath(
   ].join(' ');
 }
 
-export function SankeyDiagram({ result, selectedStageId, onSelectStage }: SankeyDiagramProps) {
+export function SankeyDiagram({
+  result,
+  selectedStageId,
+  customizedStageIds,
+  onSelectStage,
+}: SankeyDiagramProps) {
   const { stages, gridPowerInMW, deliveredComputeMW, totalConversionLossMW } = result;
   const stageCount = stages.length;
 
@@ -265,6 +271,7 @@ export function SankeyDiagram({ result, selectedStageId, onSelectStage }: Sankey
         {stageNodes.map((node) => {
           const { stage, efficiency } = node.stageFlow;
           const isSelected = selectedStageId === stage.id;
+          const isCustomized = customizedStageIds.has(stage.id);
           const centerX = node.x + NODE_WIDTH / 2;
 
           return (
@@ -328,6 +335,7 @@ export function SankeyDiagram({ result, selectedStageId, onSelectStage }: Sankey
                 className="svg-sans svg-stage-name"
               >
                 {stage.shortName}
+                {isCustomized ? ' •' : ''}
               </text>
               <text
                 x={centerX}
@@ -387,7 +395,7 @@ export function SankeyDiagram({ result, selectedStageId, onSelectStage }: Sankey
       </svg>
 
       <p className="sankey-hint">
-        Click any conversion stage above to inspect its topology, thermal impact, and voltage step.
+        Click any stage above to inspect its topology or fine-tune its efficiency live.
       </p>
     </div>
   );

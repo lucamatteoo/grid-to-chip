@@ -30,10 +30,10 @@ An open-source, interactive **AI Data Center Grid-to-Chip Power-Chain Visualizer
   - Built custom responsive SVG Sankey power-flow diagram (`src/components/SankeyDiagram.tsx`) with thermal loss branches and keyboard/click stage selection
   - Built Swiss Control Bar (`src/components/ControlBar.tsx`), hairline tabular KPI Strip (`src/components/KpiStrip.tsx`), and number formatters with unit tests (`src/engine/format.ts`)
   - Verified with `npm run check` (11/11 tests passing, zero `useEffect`, zero lint/type errors)
-- [ ] **Step 4 — Compare Mode & Stage Inspector**
-  - Add side-by-side Legacy AC vs. 800V HVDC comparison & delta metrics
-  - Add `Fixed IT Load` ↔ `Power-Constrained Grid (+MW unlocked)` toggle
-  - Progressive disclosure: click any stage to inspect topology notes & fine-tune efficiency
+- [x] **Step 4 — Compare Mode & Stage Inspector** _(Done — Green in SVG)_
+  - Built interactive `StageInspector` (`src/components/StageInspector.tsx`) for live per-stage efficiency tuning, thermal cascade readouts, and single-stage reset
+  - Built executive `ComparePanel` (`src/components/ComparePanel.tsx`) with Baseline ↔ Target pickers, dual-lens delta KPIs (OpEx savings vs. `+MW` unlocked GPU compute), visual loss-ratio bars, spec table, and public engineering source citations
+  - Wired per-architecture efficiency overrides & tuned-stage markers in `SankeyDiagram` + `App`
 - [ ] **Step 5 — Quieter & Distill Design Pass**
   - Remove visual noise, verify spacing rhythm, typography, `bounce: 0` transitions, and `prefers-reduced-motion`
   - Full live browser & mobile QA check

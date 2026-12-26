@@ -1,9 +1,15 @@
 import { useState } from 'react';
+import { ComparePanel } from './components/ComparePanel';
 import { ControlBar } from './components/ControlBar';
 import { KpiStrip } from './components/KpiStrip';
 import { SankeyDiagram } from './components/SankeyDiagram';
-import { formatPercent, formatPower } from './engine/format';
-import { type SimulationParams, simulateArchitecture } from './engine/physics';
+import { StageInspector } from './components/StageInspector';
+import {
+  compareArchitectures,
+  type SimulationParams,
+  type StageEfficiencyOverrides,
+  simulateArchitecture,
+} from './engine/physics';
 import { CATALOG, type RegionPreset, type ScalePreset } from './engine/schema';
 import './styles/app.css';
 
@@ -30,29 +36,49 @@ const INITIAL_PARAMS: SimulationParams = {
   mode: 'fixed-it-load',
 };
 
+type OverridesByArch = Record<string, Record<string, number>>;
+
 export function App() {
   const [activeArchId, setActiveArchId] = useState<string>('hvdc-800v-wbg');
+  const [baselineArchId, setBaselineArchId] = useState<string>('legacy-ac-54v');
   const [activeScaleId, setActiveScaleId] = useState<string | null>(DEFAULT_SCALE.id);
   const [activeRegionId, setActiveRegionId] = useState<string>(DEFAULT_REGION.id);
   const [params, setParams] = useState<SimulationParams>(INITIAL_PARAMS);
   const [selectedStageId, setSelectedStageId] = useState<string | null>(null);
+  const [overridesByArch, setOverridesByArch] = useState<OverridesByArch>({});
 
-  const activeArchitecture =
-    CATALOG.architectures.find((a) => a.id === activeArchId) ?? CATALOG.architectures[0];
+  const activeArchitecture = requireItem(
+    CATALOG.architectures.find((a) => a.id === activeArchId) ?? CATALOG.architectures[0],
+    'active architecture',
+  );
+  const baselineArchitecture = requireItem(
+    CATALOG.architectures.find((a) => a.id === baselineArchId) ?? CATALOG.architectures[0],
+    'baseline architecture',
+  );
   const activeRegion = CATALOG.regionPresets.find((r) => r.id === activeRegionId) ?? DEFAULT_REGION;
 
-  if (!activeArchitecture) {
-    throw new Error('No power architectures defined in catalog.');
-  }
+  const activeOverrides: StageEfficiencyOverrides = overridesByArch[activeArchitecture.id] ?? {};
+  const baselineOverrides: StageEfficiencyOverrides =
+    overridesByArch[baselineArchitecture.id] ?? {};
 
-  // Pure derived calculation — zero useEffect sync bugs (@poteto hard rule)
-  const simulation = simulateArchitecture(activeArchitecture, params);
+  // Pure derived calculations — zero useEffect sync bugs (@poteto hard rule)
+  const simulation = simulateArchitecture(activeArchitecture, params, activeOverrides);
+  const baselineSimulation = simulateArchitecture(baselineArchitecture, params, baselineOverrides);
+  const comparisonDelta = compareArchitectures(baselineSimulation, simulation);
+
   const selectedStage = simulation.stages.find((item) => item.stage.id === selectedStageId) ?? null;
+
+  const customizedStageIds = new Set(Object.keys(activeOverrides));
+  const totalCustomStages = Object.values(overridesByArch).reduce(
+    (sum, map) => sum + Object.keys(map).length,
+    0,
+  );
 
   const hasCustomOverrides =
     activeScaleId === null ||
     params.electricityPricePerKWh !== activeRegion.electricityPricePerKWh ||
-    params.mode !== 'fixed-it-load';
+    params.mode !== 'fixed-it-load' ||
+    totalCustomStages > 0;
 
   const handleSelectArch = (id: string) => {
     setActiveArchId(id);
@@ -85,10 +111,36 @@ export function App() {
     setParams((prev) => ({ ...prev, ...patch }));
   };
 
+  const handleChangeStageEfficiency = (stageId: string, efficiency: number) => {
+    setOverridesByArch((prev) => ({
+      ...prev,
+      [activeArchitecture.id]: {
+        ...(prev[activeArchitecture.id] ?? {}),
+        [stageId]: efficiency,
+      },
+    }));
+  };
+
+  const handleResetStage = (stageId: string) => {
+    setOverridesByArch((prev) => {
+      const current = prev[activeArchitecture.id];
+      if (!current) {
+        return prev;
+      }
+      const nextArchMap = { ...current };
+      delete nextArchMap[stageId];
+      return {
+        ...prev,
+        [activeArchitecture.id]: nextArchMap,
+      };
+    });
+  };
+
   const handleResetAll = () => {
     setActiveScaleId(DEFAULT_SCALE.id);
     setActiveRegionId(DEFAULT_REGION.id);
     setParams(INITIAL_PARAMS);
+    setOverridesByArch({});
     setSelectedStageId(null);
   };
 
@@ -135,29 +187,31 @@ export function App() {
         <SankeyDiagram
           result={simulation}
           selectedStageId={selectedStageId}
+          customizedStageIds={customizedStageIds}
           onSelectStage={setSelectedStageId}
         />
 
         {selectedStage && (
-          <div className="stage-note-bar" role="status">
-            <div className="stage-note-main">
-              <span className="stage-note-title">{selectedStage.stage.name}</span>
-              <span>
-                ({selectedStage.stage.voltageConversion} · {selectedStage.stage.technology}) —{' '}
-                {selectedStage.stage.note}
-              </span>
-            </div>
-            <div className="tabular stage-note-metrics">
-              Loss: {formatPower(selectedStage.lossMW)} (
-              {formatPercent(selectedStage.shareOfTotalLoss)} of chain)
-              {selectedStage.coolingPenaltyMW > 0
-                ? ` · +${formatPower(selectedStage.coolingPenaltyMW)} cooling`
-                : ' · outdoor (0 cooling load)'}
-            </div>
-          </div>
+          <StageInspector
+            stageFlow={selectedStage}
+            isCustomized={customizedStageIds.has(selectedStage.stage.id)}
+            onChangeEfficiency={handleChangeStageEfficiency}
+            onResetStage={handleResetStage}
+            onClose={() => setSelectedStageId(null)}
+          />
         )}
 
         <KpiStrip result={simulation} currencySymbol={activeRegion.currencySymbol} />
+
+        <ComparePanel
+          architectures={CATALOG.architectures}
+          baselineArchId={baselineArchitecture.id}
+          targetArchId={activeArchitecture.id}
+          onSelectBaseline={setBaselineArchId}
+          onSelectTarget={handleSelectArch}
+          delta={comparisonDelta}
+          currencySymbol={activeRegion.currencySymbol}
+        />
       </main>
 
       <footer className="site-footer">
