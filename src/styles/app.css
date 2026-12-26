@@ -824,6 +824,12 @@
   border-left: 1px solid var(--rule);
 }
 
+.delta-value {
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+  color: var(--fg-strong);
+}
+
 .delta-cell-primary {
   background: var(--fg-strong);
   color: var(--bg);
@@ -837,12 +843,6 @@
 
 .delta-cell-primary .delta-value {
   color: var(--bg);
-}
-
-.delta-value {
-  font-size: var(--text-xl);
-  letter-spacing: -0.02em;
-  color: var(--fg-strong);
 }
 
 /* Loss Bars + Spec Table Grid */
