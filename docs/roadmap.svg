@@ -51,7 +51,7 @@
   <!-- Progress Counter Pill -->
   <rect x="855" y="34" width="145" height="32" rx="6" fill="#E3F5E8" stroke="#2D8A4E" stroke-width="1"/>
   <circle cx="875" cy="50" r="4.5" fill="#2D8A4E"/>
-  <text x="888" y="54" class="mono pill-text" fill="#144526">3 / 7 DONE</text>
+  <text x="888" y="54" class="mono pill-text" fill="#144526">4 / 7 DONE</text>
 
   <!-- Status Legend -->
   <g transform="translate(1022, 34)">
@@ -203,30 +203,30 @@
   <!-- Arrow 2 -> 3 -->
   <line x1="1020" y1="545" x2="1057" y2="545" stroke="#2D8A4E" stroke-width="1.8" marker-end="url(#arrow-green)"/>
 
-  <!-- STEP 3: NEXT -->
+  <!-- STEP 3: DONE (GREEN!) -->
   <g transform="translate(1060, 474)">
-    <rect x="0" y="0" width="300" height="142" rx="8" fill="#FFFFFF" stroke="#D4D4CC" stroke-width="1.2"/>
-    <rect x="16" y="15" width="60" height="21" rx="4" fill="#F0F0EA" stroke="#D4D4CC" stroke-width="1"/>
-    <text x="46" y="29" text-anchor="middle" class="mono badge-text" fill="#4A4A45">STEP 3</text>
-    <text x="284" y="29" text-anchor="end" class="mono card-meta">NEXT</text>
+    <rect x="0" y="0" width="300" height="142" rx="8" fill="#E3F5E8" stroke="#2D8A4E" stroke-width="1.8"/>
+    <rect x="16" y="15" width="70" height="21" rx="4" fill="#2D8A4E"/>
+    <text x="51" y="29" text-anchor="middle" class="mono badge-text" fill="#FFFFFF">STEP 3 ✓</text>
+    <text x="284" y="29" text-anchor="end" class="mono card-meta-done">DONE</text>
 
-    <text x="16" y="58" class="sans card-title">Live Sankey &amp; Hero UI</text>
-    <text x="16" y="79" class="sans card-body">• Custom precision SVG Sankey diagram</text>
-    <text x="16" y="97" class="sans card-body">• Zero-latency sliders &amp; preset selector</text>
-    <text x="16" y="115" class="sans card-body">• Tabular KPI strip (€/yr, MW, CO₂, Cu)</text>
+    <text x="16" y="58" class="sans card-title-done">Live Sankey &amp; Hero UI</text>
+    <text x="16" y="79" class="sans card-body-done">• Custom responsive SVG Sankey flow</text>
+    <text x="16" y="97" class="sans card-body-done">• Zero-latency 1:1 sliders &amp; presets</text>
+    <text x="16" y="115" class="sans card-body-done">• Hairline KPI strip (€/yr, MW, CO₂, Cu)</text>
   </g>
 
   <!-- Row 1 -> Row 2 clean stepped connector -->
-  <path d="M 1210 616 L 1210 636 L 190 636 L 190 653" fill="none" stroke="#9E9E96" stroke-width="1.4" marker-end="url(#arrow-muted)"/>
+  <path d="M 1210 616 L 1210 636 L 190 636 L 190 653" fill="none" stroke="#2D8A4E" stroke-width="1.6" marker-end="url(#arrow-green)"/>
 
   <!-- ROW 2: STEPS 4, 5, 6, FUTURE v2+ -->
 
-  <!-- STEP 4: PLANNED -->
+  <!-- STEP 4: NEXT -->
   <g transform="translate(40, 656)">
     <rect x="0" y="0" width="300" height="142" rx="8" fill="#FFFFFF" stroke="#D4D4CC" stroke-width="1.2"/>
     <rect x="16" y="15" width="60" height="21" rx="4" fill="#F0F0EA" stroke="#D4D4CC" stroke-width="1"/>
     <text x="46" y="29" text-anchor="middle" class="mono badge-text" fill="#4A4A45">STEP 4</text>
-    <text x="284" y="29" text-anchor="end" class="mono card-meta">PLANNED</text>
+    <text x="284" y="29" text-anchor="end" class="mono card-meta">NEXT</text>
 
     <text x="16" y="58" class="sans card-title">Compare &amp; Stage Inspector</text>
     <text x="16" y="79" class="sans card-body">• Fixed IT Load ↔ Power-Constrained Grid</text>

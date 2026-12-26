@@ -26,9 +26,10 @@ An open-source, interactive **AI Data Center Grid-to-Chip Power-Chain Visualizer
   - Created `src/data/architectures.json` with 3 public topologies (Legacy AC 54V, Modern AC 80 PLUS Ruby 54V, 800V HVDC SiC/GaN) citing OCP, NVIDIA, 80 PLUS Ruby, Infineon public papers, Schneider Electric & SemiAnalysis
   - Added strict `zod` schema guardrail (`src/engine/schema.ts`) & pure TypeScript physics/TCO engine (`src/engine/physics.ts`)
   - Verified with 8 automated unit tests (`src/engine/physics.test.ts`) proving energy conservation, indoor-only cooling cascade, copper physics, and +MW unlocked under fixed grid feed
-- [ ] **Step 3 — Live Sankey & Hero UI**
-  - Build custom, responsive SVG Sankey flow diagram
-  - Wire zero-latency 1:1 sliders, preset selector, and tabular KPI strip
+- [x] **Step 3 — Live Sankey & Hero UI** _(Done — Green in SVG)_
+  - Built custom responsive SVG Sankey power-flow diagram (`src/components/SankeyDiagram.tsx`) with thermal loss branches and keyboard/click stage selection
+  - Built Swiss Control Bar (`src/components/ControlBar.tsx`), hairline tabular KPI Strip (`src/components/KpiStrip.tsx`), and number formatters with unit tests (`src/engine/format.ts`)
+  - Verified with `npm run check` (11/11 tests passing, zero `useEffect`, zero lint/type errors)
 - [ ] **Step 4 — Compare Mode & Stage Inspector**
   - Add side-by-side Legacy AC vs. 800V HVDC comparison & delta metrics
   - Add `Fixed IT Load` ↔ `Power-Constrained Grid (+MW unlocked)` toggle
