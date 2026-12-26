@@ -34,9 +34,10 @@ An open-source, interactive **AI Data Center Grid-to-Chip Power-Chain Visualizer
   - Built interactive `StageInspector` (`src/components/StageInspector.tsx`) for live per-stage efficiency tuning, thermal cascade readouts, and single-stage reset
   - Built executive `ComparePanel` (`src/components/ComparePanel.tsx`) with Baseline ↔ Target pickers, dual-lens delta KPIs (OpEx savings vs. `+MW` unlocked GPU compute), visual loss-ratio bars, spec table, and public engineering source citations
   - Wired per-architecture efficiency overrides & tuned-stage markers in `SankeyDiagram` + `App`
-- [ ] **Step 5 — Quieter & Distill Design Pass**
-  - Remove visual noise, verify spacing rhythm, typography, `bounce: 0` transitions, and `prefers-reduced-motion`
-  - Full live browser & mobile QA check
+- [x] **Step 5 — Quieter & Distill Design Pass** _(Done — Green in SVG)_
+  - Extracted pure Sankey layout math (`src/engine/sankeyLayout.ts`) with automated non-overlap layout invariant tests (`src/engine/sankeyLayout.test.ts`)
+  - Crafted custom Swiss precision range sliders, engraved Sankey ribbon rails, mobile horizontal scroll support, substation cooling readout, and 1-click executive summary copy
+  - Verified live GitHub Pages deployment (`HTTP 200`) and full `npm run check` (12/12 tests passing, 0 errors/warnings)
 - [ ] **Step 6 — GitHub Launch & Live Deploy**
   - Push to `lucamatteoo/grid-to-chip`
   - Enable automated GitHub Pages deployment

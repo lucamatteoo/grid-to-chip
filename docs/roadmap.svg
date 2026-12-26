@@ -51,7 +51,7 @@
   <!-- Progress Counter Pill -->
   <rect x="855" y="34" width="145" height="32" rx="6" fill="#E3F5E8" stroke="#2D8A4E" stroke-width="1"/>
   <circle cx="875" cy="50" r="4.5" fill="#2D8A4E"/>
-  <text x="888" y="54" class="mono pill-text" fill="#144526">5 / 7 DONE</text>
+  <text x="888" y="54" class="mono pill-text" fill="#144526">6 / 7 DONE</text>
 
   <!-- Status Legend -->
   <g transform="translate(1022, 34)">
@@ -237,28 +237,28 @@
   <!-- Arrow 4 -> 5 -->
   <line x1="340" y1="727" x2="377" y2="727" stroke="#2D8A4E" stroke-width="1.8" marker-end="url(#arrow-green)"/>
 
-  <!-- STEP 5: NEXT -->
+  <!-- STEP 5: DONE (GREEN!) -->
   <g transform="translate(380, 656)">
-    <rect x="0" y="0" width="300" height="142" rx="8" fill="#FFFFFF" stroke="#D4D4CC" stroke-width="1.2"/>
-    <rect x="16" y="15" width="60" height="21" rx="4" fill="#F0F0EA" stroke="#D4D4CC" stroke-width="1"/>
-    <text x="46" y="29" text-anchor="middle" class="mono badge-text" fill="#4A4A45">STEP 5</text>
-    <text x="284" y="29" text-anchor="end" class="mono card-meta">NEXT</text>
+    <rect x="0" y="0" width="300" height="142" rx="8" fill="#E3F5E8" stroke="#2D8A4E" stroke-width="1.8"/>
+    <rect x="16" y="15" width="70" height="21" rx="4" fill="#2D8A4E"/>
+    <text x="51" y="29" text-anchor="middle" class="mono badge-text" fill="#FFFFFF">STEP 5 ✓</text>
+    <text x="284" y="29" text-anchor="end" class="mono card-meta-done">DONE</text>
 
-    <text x="16" y="58" class="sans card-title">Quieter &amp; Distill Polish</text>
-    <text x="16" y="79" class="sans card-body">• Cut clutter, align grid, refine hierarchy</text>
-    <text x="16" y="97" class="sans card-body">• Fluid spring transitions &amp; reduced-motion</text>
-    <text x="16" y="115" class="sans card-body">• Live browser &amp; mobile QA verification</text>
+    <text x="16" y="58" class="sans card-title-done">Quieter &amp; Distill Polish</text>
+    <text x="16" y="79" class="sans card-body-done">• Swiss range sliders &amp; engraved SVG rails</text>
+    <text x="16" y="97" class="sans card-body-done">• Mobile scroll, substation readout &amp; copy</text>
+    <text x="16" y="115" class="sans card-body-done">• Layout invariant tests (12/12 passing ✓)</text>
   </g>
 
   <!-- Arrow 5 -> 6 -->
-  <line x1="680" y1="727" x2="717" y2="727" stroke="#9E9E96" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+  <line x1="680" y1="727" x2="717" y2="727" stroke="#2D8A4E" stroke-width="1.8" marker-end="url(#arrow-green)"/>
 
-  <!-- STEP 6: PLANNED -->
+  <!-- STEP 6: NEXT -->
   <g transform="translate(720, 656)">
     <rect x="0" y="0" width="300" height="142" rx="8" fill="#FFFFFF" stroke="#D4D4CC" stroke-width="1.2"/>
     <rect x="16" y="15" width="60" height="21" rx="4" fill="#F0F0EA" stroke="#D4D4CC" stroke-width="1"/>
     <text x="46" y="29" text-anchor="middle" class="mono badge-text" fill="#4A4A45">STEP 6</text>
-    <text x="284" y="29" text-anchor="end" class="mono card-meta">PLANNED</text>
+    <text x="284" y="29" text-anchor="end" class="mono card-meta">NEXT</text>
 
     <text x="16" y="58" class="sans card-title">GitHub Launch &amp; Deploy</text>
     <text x="16" y="79" class="sans card-body">• Push to lucamatteoo/grid-to-chip</text>

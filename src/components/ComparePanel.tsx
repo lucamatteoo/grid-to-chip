@@ -1,4 +1,5 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check, Copy } from 'lucide-react';
+import { useState } from 'react';
 import {
   formatAmps,
   formatCurrency,
@@ -39,6 +40,7 @@ export function ComparePanel({
   delta,
   currencySymbol,
 }: ComparePanelProps) {
+  const [copied, setCopied] = useState(false);
   const { baseline, target } = delta;
   const isFixedGrid = target.mode === 'fixed-grid-feed';
   const sameArch = baseline.architecture.id === target.architecture.id;
@@ -50,6 +52,27 @@ export function ComparePanel({
   const uniqueReferences = Array.from(
     new Set([...baseline.architecture.references, ...target.architecture.references]),
   );
+
+  const handleCopySummary = async () => {
+    const lines = [
+      `grid-to-chip Summary: ${baseline.architecture.shortName} -> ${target.architecture.shortName}`,
+      `Mode: ${isFixedGrid ? 'Fixed Grid Feed (Power-Constrained)' : 'Fixed IT Compute Load'}`,
+      `Grid-to-Chip Efficiency: ${formatPercent(baseline.endToEndEfficiency)} -> ${formatPercent(target.endToEndEfficiency)} (${formatSignedPoints(delta.efficiencyGainPoints)})`,
+      isFixedGrid
+        ? `Unlocked GPU Compute: ${formatSignedPower(delta.unlockedComputeMW)} (+${Math.round(delta.unlockedRacks)} racks on same utility feed)`
+        : `Annual OpEx Saved: ${formatCurrency(delta.annualOpExSaved, currencySymbol)} / yr (5-yr: ${formatCurrency(delta.fiveYearOpExSaved, currencySymbol)}) · ${formatPower(delta.facilityPowerSavedMW)} saved`,
+      `Rack Busbar Current: ${formatAmps(baseline.rackCurrentAmps)} @ ${baseline.architecture.rackBusVoltageV}V -> ${formatAmps(target.rackCurrentAmps)} @ ${target.architecture.rackBusVoltageV}V`,
+      `Copper Benchmark: ${formatKilograms(baseline.copperPerRackKg)}/rack -> ${formatKilograms(target.copperPerRackKg)}/rack`,
+      `Source: https://lucamatteoo.github.io/grid-to-chip/`,
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
     <section className="compare-section" aria-label="Architecture comparison and business case">
@@ -90,6 +113,11 @@ export function ComparePanel({
               ))}
             </select>
           </label>
+
+          <button type="button" className="copy-btn" onClick={handleCopySummary}>
+            {copied ? <Check size={13} strokeWidth={2} /> : <Copy size={13} strokeWidth={1.75} />}
+            {copied ? 'Copied' : 'Copy summary'}
+          </button>
         </div>
       </div>
 
